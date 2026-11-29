@@ -13,7 +13,7 @@ export default function StockPage() {
   const { t, lang } = useLang();
   const [candles, setCandles] = useState(() => candlesFor(ticker, TICKERS.find((x) => x.ticker === ticker)?.price ?? 50));
   const [source, setSource] = useState('');
-  const [chartMode, setChartMode] = useState<'tradingview' | 'lightweight'>('tradingview');
+  const [chartMode, setChartMode] = useState<'tradingview' | 'lightweight'>('lightweight');
   useEffect(() => {
     loadStock(ticker).then((r) => {
       const d = r.data as { candles: typeof candles; info?: unknown };
@@ -47,8 +47,8 @@ export default function StockPage() {
       </div>
       <div className="flex flex-wrap items-center gap-2 mb-3">
         <div className="flex rounded-lg border border-border overflow-hidden text-sm" role="tablist" aria-label="chart source">
-          <button type="button" onClick={() => setChartMode('tradingview')} aria-pressed={chartMode === 'tradingview'} className={`px-3 py-1.5 font-bold ${chartMode === 'tradingview' ? 'bg-amber text-black' : 'bg-panel text-gray-300'}`}>{t('chartTradingView')}</button>
           <button type="button" onClick={() => setChartMode('lightweight')} aria-pressed={chartMode === 'lightweight'} className={`px-3 py-1.5 font-bold ${chartMode === 'lightweight' ? 'bg-amber text-black' : 'bg-panel text-gray-300'}`}>{t('chartLightweight')}</button>
+          <button type="button" onClick={() => setChartMode('tradingview')} aria-pressed={chartMode === 'tradingview'} className={`px-3 py-1.5 font-bold ${chartMode === 'tradingview' ? 'bg-amber text-black' : 'bg-panel text-gray-300'}`}>{t('chartTradingView')}</button>
         </div>
         <span className="text-[11px] text-gray-400">{t('dataAutoNote')}</span>
       </div>

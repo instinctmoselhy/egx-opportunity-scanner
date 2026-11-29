@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-29T09:55:36.041013+00:00",
+  "generated_at": "2026-11-29T20:44:35.226130+00:00",
   "source": "yfinance",
-  "total_tickers": 68,
-  "ok": 60,
+  "total_tickers": 67,
+  "ok": 62,
   "stale": 0,
-  "missing": 8,
+  "missing": 5,
   "note": null,
   "tickers": {
     "COMI.CA": {
@@ -13,6 +13,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "البنك التجاري الدولي"
     },
     "ETEL.CA": {
@@ -21,6 +22,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "المصرية للاتصالات"
     },
     "EFIH.CA": {
@@ -29,6 +31,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "إي فاينانس"
     },
     "TMGH.CA": {
@@ -37,6 +40,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "طلعت مصطفى"
     },
     "ORAS.CA": {
@@ -45,6 +49,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "أوراسكوم للإنشاءات"
     },
     "ORWE.CA": {
@@ -53,6 +58,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "النساجون الشرقيون"
     },
     "AMOC.CA": {
@@ -61,6 +67,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "أموك"
     },
     "EAST.CA": {
@@ -69,6 +76,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "الشرقية للدخان"
     },
     "ABUK.CA": {
@@ -77,6 +85,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "أبو قير للأسمدة"
     },
     "MFPC.CA": {
@@ -85,6 +94,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "مصر لإنتاج الأسمدة"
     },
     "EKHO.CA": {
@@ -100,6 +110,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "السويدي إليكتريك"
     },
     "CIEB.CA": {
@@ -108,6 +119,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "كريدي أجريكول مصر"
     },
     "HRHO.CA": {
@@ -116,6 +128,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "إي إف جي القابضة"
     },
     "JUFO.CA": {
@@ -124,6 +137,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "جهينة"
     },
     "DOMT.CA": {
@@ -132,6 +146,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "دومتي"
     },
     "FWRY.CA": {
@@ -140,6 +155,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "فوري"
     },
     "BTFH.CA": {
@@ -148,6 +164,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "بلتون القابضة"
     },
     "GBCO.CA": {
@@ -156,6 +173,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "جي بي كورب"
     },
     "HELI.CA": {
@@ -164,14 +182,18 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "مصر الجديدة للإسكان"
     },
     "MNHD.CA": {
       "ticker": "MNHD.CA",
-      "status": "missing",
-      "rows": 0,
-      "error": "no rows in batch download",
-      "name_ar": "مدينة مصر"
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "source": "yfinance",
+      "name_ar": "مدينة مصر",
+      "via": "MASR.CA"
     },
     "EMFD.CA": {
       "ticker": "EMFD.CA",
@@ -179,6 +201,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "إعمار مصر"
     },
     "PHDC.CA": {
@@ -187,6 +210,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "بالم هيلز"
     },
     "ORHD.CA": {
@@ -195,6 +219,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "أوراسكوم للتنمية"
     },
     "OCDI.CA": {
@@ -203,6 +228,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "سوديك"
     },
     "CCAP.CA": {
@@ -211,6 +237,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "القلعة القابضة"
     },
     "ESRS.CA": {
@@ -226,6 +253,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "مصر للألومنيوم"
     },
     "MCQE.CA": {
@@ -234,6 +262,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "مصر للأسمنت قنا"
     },
     "SUCE.CA": {
@@ -249,6 +278,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "ابن سينا فارما"
     },
     "RMDA.CA": {
@@ -257,6 +287,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "راميدا"
     },
     "ADIB.CA": {
@@ -265,6 +296,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "مصرف أبو ظبي الإسلامي"
     },
     "FAIT.CA": {
@@ -273,6 +305,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "بنك فيصل الإسلامي"
     },
     "QNBA.CA": {
@@ -288,6 +321,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "بنك قناة السويس"
     },
     "EXPA.CA": {
@@ -296,6 +330,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "بنك تنمية الصادرات"
     },
     "HDBK.CA": {
@@ -304,6 +339,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "بنك التعمير والإسكان"
     },
     "BINV.CA": {
@@ -312,6 +348,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "بي إنفستمنتس"
     },
     "CLHO.CA": {
@@ -320,6 +357,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "مستشفى كليوباترا"
     },
     "MCRO.CA": {
@@ -328,6 +366,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "ماكرو جروب"
     },
     "CICH.CA": {
@@ -336,6 +375,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "سي آي كابيتال"
     },
     "OIH.CA": {
@@ -344,6 +384,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "أوراسكوم للاستثمار"
     },
     "AMER.CA": {
@@ -352,6 +393,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "عامر جروب"
     },
     "LCSW.CA": {
@@ -360,6 +402,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "ليسيكو مصر"
     },
     "OLFI.CA": {
@@ -368,6 +411,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "عبور لاند"
     },
     "EFID.CA": {
@@ -376,6 +420,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "إيديتا"
     },
     "AJWA.CA": {
@@ -384,6 +429,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "أجوا للصناعات الغذائية"
     },
     "ELSH.CA": {
@@ -392,6 +438,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "الشمس للإسكان"
     },
     "ELKA.CA": {
@@ -400,6 +447,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "القاهرة للإسكان"
     },
     "ACGC.CA": {
@@ -408,6 +456,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "العربية لحليج الأقطان"
     },
     "PRCL.CA": {
@@ -416,6 +465,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "برايم القابضة"
     },
     "EHDR.CA": {
@@ -424,6 +474,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "المهندس للتأمين"
     },
     "EGTS.CA": {
@@ -432,6 +483,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "المصرية للمنتجعات السياحية"
     },
     "RAYA.CA": {
@@ -440,6 +492,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "راية القابضة"
     },
     "SKPC.CA": {
@@ -448,6 +501,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "سيدي كرير للبتروكيماويات"
     },
     "EGCH.CA": {
@@ -456,6 +510,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "كيما"
     },
     "ASCM.CA": {
@@ -464,6 +519,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "أسيك للتعدين"
     },
     "DSCW.CA": {
@@ -472,6 +528,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "الدلتا للسكر"
     },
     "UEFM.CA": {
@@ -480,14 +537,18 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "المتحدة للإسكان"
     },
     "PIOH.CA": {
       "ticker": "PIOH.CA",
-      "status": "missing",
-      "rows": 0,
-      "error": "no rows in batch download",
-      "name_ar": "بايونيرز القابضة"
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "source": "yfinance",
+      "name_ar": "بايونيرز القابضة",
+      "via": "ASPI.CA"
     },
     "ELEC.CA": {
       "ticker": "ELEC.CA",
@@ -495,6 +556,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "المصرية للصناعات الكهربائية"
     },
     "CERA.CA": {
@@ -503,6 +565,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "سيراميكا ريماس"
     },
     "MENA.CA": {
@@ -511,6 +574,7 @@
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "مينا للاستثمار السياحي"
     },
     "GTHE.CA": {
@@ -520,19 +584,13 @@
       "error": "no rows in batch download",
       "name_ar": "جلوبال تليكوم"
     },
-    "OTMT.CA": {
-      "ticker": "OTMT.CA",
-      "status": "missing",
-      "rows": 0,
-      "error": "no rows in batch download",
-      "name_ar": "أوراسكوم للاتصالات والإعلام"
-    },
     "EFIC.CA": {
       "ticker": "EFIC.CA",
       "status": "ok",
       "rows": 482,
       "last_date": "2026-11-26",
       "age_days": 3,
+      "source": "yfinance",
       "name_ar": "المالية والصناعية المصرية"
     },
     "^CASE30": {
@@ -541,6 +599,7 @@
       "rows": 1,
       "last_date": "2026-11-29",
       "age_days": 0,
+      "source": "yfinance",
       "name_ar": "مؤشر إيجي إكس 30"
     }
   }

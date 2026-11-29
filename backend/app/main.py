@@ -226,8 +226,11 @@ def set_active_model(payload: dict):
 def sources():
     """Data-source statement (free-first decision).
 
-    yfinance = the free automatic primary source. TradingView = embedded
-    chart widget only, never a data source. No paid API is integrated.
+    yfinance = the free automatic primary source (plus its rename
+    aliases MNHD->MASR, PIOH->ASPI, same source). TradingView =
+    embedded chart widget for display ONLY — it is not a data source:
+    the TradingView data-feed adapter was removed 2026-11-29 per
+    Mohamed's charts-only decision. No paid API is integrated.
     Full text lives in backend/data/sources.md.
     """
     return _with_disclaimer({
@@ -238,11 +241,17 @@ def sources():
             "tickers": "EGX *.CA, index ^CASE30",
             "manual_entry": False,
         },
+        "fallback_sources": {
+            "yahoo_renames": {
+                "tickers": ["MNHD.CA via MASR.CA", "PIOH.CA via ASPI.CA"],
+                "note": "Same Yahoo source, current Reuters symbols (see backend/data/sources.md).",
+            },
+        },
         "charting": {
             "name": "TradingView",
-            "role": "embedded chart widget only (frontend display)",
+            "role": "embedded chart widget (frontend display) only",
             "is_data_source": False,
-            "note": "No bulk data API use, no scraping, no TradingView credentials.",
+            "note": "Charts-only since 2026-11-29 (Mohamed's decision). TradingView supplies no price data to the backend; no TradingView credentials exist.",
         },
         "paid_apis": {
             "integrated": False,
@@ -250,7 +259,7 @@ def sources():
         },
         "known_limits": [
             "Yahoo returns only today's bar for ^CASE30, so relative strength and the index chart use a labelled equal-weighted proxy built from real downloaded closes.",
-            "8 of 68 tickers return no data on Yahoo (delisted/suspended); see /api/coverage — no prices are invented.",
+            "5 of 67 tickers stay missing: EKHO.CA, QNBA.CA, SUCE.CA and GTHE.CA (no Yahoo history; TradingView is charts-only so its feed is not used) and ESRS.CA (delisted Mar 2025, no free source — EODHD free-key signup is the known option, not approved); OTMT.CA was removed from the universe as a duplicate of OIH.CA (renamed 2018). See /api/coverage — no prices are invented.",
         ],
         "details_md": "backend/data/sources.md",
     })

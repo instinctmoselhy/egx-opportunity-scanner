@@ -178,7 +178,301 @@ An earlier 500 on `/api/models/comparison` (NaN in a failed first-run
 - `POST /api/data/refresh` was not re-tested after the hybrid change
   (it keeps the last model-based opportunities file by design).
 
-## 11. How to run
+## 11. Workstream 3 — model strengthening (2026-11-29 evening, local only)
+
+Same 5-fold expanding-window walk-forward as §5–6; hybrid gate and the
+0.55 / 0 thresholds UNCHANGED. Ranking metric: Sharpe. Full tables in
+`backend/data/ws3_results.json`; scripts `backend/experiment_ws3*.py`.
+Baseline for the comparisons below is the 11:05 models.json (§6):
+LightGBM ML Sharpe 2.660 / hit 0.612 / AUC 0.519 / maxDD −0.204,
+hybrid 2.279 / 0.650 / −0.170, last fold −1.694.
+
+### (b) LightGBM tuning — KEPT (num_leaves 31→63, min_child_samples 20→50)
+
+8-config grid, seed 42, pre-refresh data. Only b4 beat the baseline on
+both ML and hybrid Sharpe (ML 3.101 vs 2.660, hybrid 3.420 vs 2.279;
+hit 0.600 vs 0.612, AUC 0.514 vs 0.519). All other configs were worse
+on Sharpe (best of the rest: b1 2.352, b7 1.942). Seed-matched check
+(seeds 7/123, post-refresh data): b4 beat the old params on ML Sharpe
+on every seed (2.389/2.565 vs 1.868/1.159) and on hybrid Sharpe
+(2.732/2.663 vs 2.360/1.426); 3-seed mean ML Sharpe 2.531 vs 1.697
+(post-refresh) and hybrid 2.933 vs 1.959. Costs: hit rate ~1.5pp
+lower, AUC ~0.002 lower, maxDD a wash on the 3-seed mean (ML −0.192
+vs −0.198, hybrid −0.173 vs −0.176). b4 trades more (4,342 ML /
+1,235 hybrid vs 3,661 / 962), so part of the Sharpe gain is
+diversification. Change applied in `app/models/lgbm_model.py` only
+(lr 0.05, n_estimators 200, subsample/feature_fraction 0.8 unchanged,
+random_state still 42).
+
+### (a) Real torch LSTM — NOT kept, MLP fallback stays
+
+torch 2.15.0+cpu installed cleanly (209 MB wheel; first attempt failed
+with "No space left" because pip staged in /tmp, a 512 MB tmpfs —
+fixed with `TMPDIR` under /home; venv 982 MB → 1.9 GB) and trained
+fast: 3-fold walk-forward in 18 s (v1: 12 epochs, hidden 32) and 46 s
+(v2: 30 epochs, hidden 48, lr 0.0015). v1: ML Sharpe 0.656, hit 0.593,
+AUC 0.510, hybrid 0.784 — far below the MLP fallback (ML 2.213,
+hybrid 2.221, same 3-fold blocks). v2: ML Sharpe 2.378 (slightly
+above the fallback's 2.213) but hit 0.583, AUC 0.509, hybrid Sharpe
+1.881 and hybrid hit 0.641 — worse on every other metric, and below
+LightGBM either way. Sequences are pooled 10-day windows (same
+construction as the fallback), so the LSTM's temporal structure is
+only approximate. torch was uninstalled afterwards (venv back to
+984 MB; `lstm_model.BACKEND` is `mlp-fallback` again — note
+`LSTMModel.fit` is MLP-only regardless of torch, so installing torch
+never changed production behaviour). No code change kept.
+
+### (c) 3-day horizon — NOT kept
+
+Same features/protocol, LightGBM baseline params, dailyisation ÷3.
+Pre-refresh data: 3d/+2% ML Sharpe 1.827, hit 0.692, AUC 0.535,
+hybrid 1.758; 3d/+1.2% (pro-rata) ML 2.349, hybrid 1.917 — both below
+the 5-day baseline Sharpe 2.660. Re-run on post-refresh data:
+3d/+2% ML 1.699 / hybrid 2.297; 3d/+1.2% ML 2.075 / hybrid 1.487 —
+still no win on the ranking metric (ML Sharpe). The 3-day hit/AUC
+gains are largely base-rate (P(up)=0.278 at +2%/3d vs 0.337 at
++2%/5d), and its last fold (−0.19 / −1.12) is calmer, but Sharpe is
+the ranking metric and it does not beat the baseline. No code change.
+
+### Regenerated production files (same entry point, `--retrain-only`)
+
+`run_pipeline.py --retrain-only`, 8m50s, exit 0, registry
+v20261129-2014: `data/models.json`, `data/opportunities.json` (still
+`[]` — 0 opportunities, 58 suppressed, same weak-market read as §8),
+`data/suppressed.json`, `data/alerts.json`, `data/model_registry.json`.
+New LightGBM: ML Sharpe 2.638 / hit 0.596 / AUC 0.514 / maxDD −0.201,
+folds [1.935, 6.488, 6.103, 3.644, −1.862] (last fold still negative);
+hybrid 3.403 / 0.645 / −0.212, 1,224 trades. Best model still
+LightGBM; ranking unchanged. Other models reproduced exactly
+(XGBoost 2.304, LSTM-MLP 2.213, RF 0.652).
+
+### Caveat — Sharpe is fragile to data restatements (found live)
+
+While this workstream ran, workstream 1 refreshed the data (19:44)
+and retrained (20:02, old params) on the re-downloaded parquet:
+same row count (28,439) and dates (only ^CASE30 gained a 2026-11-29
+bar), yet the baseline LightGBM moved 2.660 → 2.063 with no code
+change — Yahoo restated some bars. The WS3 grid ran on the
+pre-refresh parquet; the seed checks, (c) re-run and the production
+retrain ran on the post-refresh parquet. The b4 keep decision rests
+on paired comparisons that hold on BOTH datasets (4/4 paired wins
+on ML Sharpe and 4/4 on hybrid Sharpe), and the shipped 2.638 was
+reproduced exactly twice via the production path (deterministic
+run-to-run; thread count n_jobs −1 vs 2 makes no difference). But
+absolute Sharpe values carry roughly ±0.5 of data/seed noise, and
+the shipped hybrid maxDD at seed 42 (−0.212 vs −0.125 for the old
+params on the same data) is worse even though the 3-seed mean is a
+wash — read the Sharpe gains with that uncertainty in mind. Hybrid
+gate and thresholds were not touched.
+
+## 12. Improvement round — evening 2026-11-29 (refresh, retrain, fallbacks, tuning)
+
+Local only, nothing pushed. Three parallel workstreams; §11 already
+documents workstream 3 (model strengthening) in full — this section is
+the round's verified summary and the new production numbers.
+
+### (a) Refresh + retrain — no new sessions
+
+Full pipeline ran 19:42–20:03 UTC, exit 0, same protocol (walk-forward,
+> +2% 5-day target, hybrid 0.6·ML + 0.4·TA, gate, buy ≥ 0.55 / return > 0).
+**Data-through is unchanged: 2026-11-26.** At download time (~19:44 UTC,
+after the Sunday close) Yahoo still had no 2026-11-29 bar for any stock:
+still 28,439 rows, 482 rows per ticker. The only row dated after
+2026-11-26 is the single `^CASE30` bar dated 2026-11-29 (same Yahoo
+quirk as before). The retrain therefore re-fit the same data. Re-run the
+refresh tomorrow — Yahoo should then have the 2026-11-29/30 sessions.
+Registry v20261129-2002 came from this retrain (old params), superseded
+by v20261129-2014 below.
+
+### (b) Final walk-forward metrics — models.json 2026-11-29T20:14:53Z, registry v20261129-2014
+
+Same protocol as §6, 24,824 rows, 58 tickers. LightGBM now uses the
+tuned params from §11 (num_leaves 31→63, min_child_samples 20→50).
+
+| model | hit | Sharpe | maxDD | total ret | AUC |
+|---|---:|---:|---:|---:|---:|
+| LightGBM (best) | 0.596 | 2.638 | −0.201 | +0.560 | 0.514 |
+| XGBoost | 0.625 | 2.304 | −0.214 | +0.517 | 0.517 |
+| LSTM (MLP fallback — no torch) | 0.612 | 2.213 | −0.221 | +0.378 | 0.515 |
+| Ensemble (mean of members) | 0.621 | 1.952 | −0.206 | +0.395 | — |
+| Random Forest | 0.650 | 0.652 | −0.186 | +0.126 | 0.514 |
+
+Ensemble `total_return` is now populated (+0.395) — the null-field fix
+from §6 worked. Morning (§6) vs evening: LightGBM Sharpe 2.660 → 2.638
+(but 2.660 → 2.063 on the data restatement alone, with no code change —
+see the Sharpe-fragility caveat in §11: absolute Sharpe carries roughly
+±0.5 of data/seed noise; the tuning keep rests on paired seed wins, not
+on the single 2.638). XGBoost is unchanged at 2.304 and was briefly best
+in the intermediate 20:02 retrain. Last-fold Sharpe is still negative
+for LightGBM (−1.862) and XGBoost (−1.568); AUC still 0.51–0.52.
+
+### Hybrid (LightGBM, same OOS rows) — evening
+
+| strategy | hit | Sharpe | maxDD | total ret | trades |
+|---|---:|---:|---:|---:|---:|
+| ML-only | 0.596 | 2.638 | −0.201 | +0.560 | 4470 |
+| TA-only (score ≥ 55) | 0.594 | **4.005** | −0.176 | **+0.921** | 5274 |
+| **Hybrid (0.6·ML + 0.4·TA, gate)** | **0.645** | **3.403** | −0.212 | **+1.207** | 1224 |
+
+Hybrid by model (evening): XGBoost 0.654 / 2.078 (578 trades), LSTM-MLP
+0.654 / 2.107 (883), Ensemble 0.653 / 2.017 (716), Random Forest 0.660 /
+0.481 (178). The hybrid is still the most selective and now the best
+Sharpe of the three LightGBM strategies — but note its maxDD (−0.212)
+is worse than the morning hybrid (−0.170); the 3-seed mean maxDD is a
+wash (§11), so read the Sharpe gain with the ±0.5 noise caveat in mind.
+
+### Opportunities: still 0
+
+`opportunities.json` = `[]`, `suppressed.json` count = 58 (generated
+20:15 UTC). Same weak-market read as §8: breadth 24 adv / 29 dec / 6
+unch, 20.3% above SMA50, proxy index 173.48 (−0.01%), turnover EGP
+2.86bn. `alerts.json`: 8 alerts, all price/volume anomalies (no
+entry/target/stop alerts — 0 opportunities). No entry prices to verify
+against `prices.csv` because the list is empty.
+
+### (c) Missing tickers — 6 of 8 covered, wired, not yet in the on-disk data
+
+Live probes 2026-11-29, `download_all` in memory: **66/68 OK** (only
+ESRS + OTMT still missing). The 60 Yahoo tickers are untouched (COMI.CA
+still yfinance, 482 rows).
+
+| Ticker | Result | Source |
+|---|---|---|
+| MNHD.CA | ✅ covered | Yahoo renamed symbol MASR.CA (482 rows, last 6.35) |
+| PIOH.CA | ✅ covered | Yahoo renamed symbol ASPI.CA (482 rows, last 0.307) |
+| EKHO.CA | ✅ covered | TradingView feed EGX:VLMR (484 rows, last 0.644; cross-checked vs economies.com 0.6440) |
+| QNBA.CA | ✅ covered | TradingView feed EGX:QNBE (485 rows, last 55.69; cross-checked vs coindataflow 55.69) |
+| SUCE.CA | ⚠️ covered, thin | TradingView EGX:SUCE (174 rows, delisted Dec 2020, sparse OTC ~90 bars/yr) |
+| GTHE.CA | ⚠️ covered, thin | TradingView EGX:GTHE (199 rows, delisted Sep 2019, sparse OTC, 56 zero-volume rows) |
+| OTMT.CA | ❌ not a gap | Renamed Orascom Investment Holding 2018; OIH.CA is already among the 60 — recommend removing OTMT.CA from `tickers.csv` (would duplicate OIH) |
+| ESRS.CA | ❌ still missing | Delisted 13 Mar 2025; only known path is a free EODHD API key (not created, not verified live) |
+
+Wired (local only): new `backend/app/data/tradingview_adapter.py`
+(keyless TradingView guest feed, `tradingview-datafeed==2.1.1`),
+`backend/app/data/aliases.py` (`YAHOO_ALIASES`), `base.py` (`via`
+provenance field), `registry.py` (`"tradingview"` registered),
+`run_pipeline.py` fallback order (yfinance → alias → TradingView,
+guarded so a fallback failure can't break the primary path),
+`requirements.txt`, `backend/data/sources.md`, `/api/sources` in
+`app/main.py`, `backend/tests/test_fallbacks.py` (6 offline tests, all
+pass; `tests/test_metrics.py` also all pass).
+**Caveat: `backend/data/` was NOT regenerated by this workstream, so
+on-disk coverage is still 60/68 — the next real pipeline run picks up
+66/68.** Tried and rejected: 40 Yahoo suffix variants (0 rows), Stooq
+(JS wall), investpy/investing.com (history calls fail), tvdatafeed
+(off PyPI), EGX official site (no free bulk API surfaced), Finnhub
+(needs key), egxapi.com (unverified third party).
+**Policy change to confirm with Mohamed: TradingView is now a data
+source for 4 tickers, not charts-only as decided earlier.** If he wants
+charts-only kept, remove the TradingView step from `download_all` —
+the Yahoo renames (MNHD/PIOH) still stand alone. SUCE/GTHE should
+probably be excluded from live signals or flagged (thin OTC series) —
+no such filter was added.
+
+### What did NOT improve
+
+- Real torch LSTM: installed and trained fast, but did not beat the MLP
+  fallback on the metrics that matter (see §11); torch uninstalled,
+  fallback stays, labelled.
+- 3-day horizon: below the 5-day baseline on Sharpe at both thresholds
+  (§11); not kept.
+- Last-fold Sharpe still negative for the tree models; AUC still
+  0.51–0.52 — the edge is still weak.
+
+### Files changed in this round
+
+- `backend/app/models/lgbm_model.py` — only production code change
+  (tuned params + comment).
+- `backend/app/data/tradingview_adapter.py`, `aliases.py`, `base.py`,
+  `registry.py`, `backend/app/main.py` (`/api/sources`),
+  `backend/run_pipeline.py`, `backend/requirements.txt`,
+  `backend/data/sources.md`, `backend/tests/test_fallbacks.py`,
+  `backend/experiment_ws3*.py`, `backend/data/ws3_results.json`.
+- Regenerated `backend/data/`: `coverage.json`, `market.json`,
+  `index_proxy.csv`, `prices.csv`, `prices.parquet`, `egx.db`,
+  `stocks/*.csv`, `model_registry.json` (v20261129-2014),
+  `models.json`, `opportunities.json`, `suppressed.json`, `alerts.json`.
+- This file: §11 (workstream 3) + this §12. Root `README.md` metrics
+  updated to the evening numbers, morning run kept labelled.
+
+## 13. TradingView back to charts-only (2026-11-29, ~21:00 UTC, local only)
+
+Mohamed decided: **TradingView stays charts-only — do NOT use it as
+a data source.** Applied the same evening; nothing pushed yet.
+
+**What changed (code):**
+- Deleted `backend/app/data/tradingview_adapter.py`; removed
+  `"tradingview"` from `registry.py` (sources are now `["csv",
+  "yfinance"]` only) and `tradingview-datafeed==2.1.1` from
+  `requirements.txt` (also uninstalled from `.venv`).
+- `run_pipeline.py::download_all`: removed the TradingView fallback
+  step. The Yahoo rename fallback (`aliases.py`) is untouched.
+- `app/data/base.py`: `via` comment now mentions only Yahoo aliases.
+- `app/main.py` `/api/sources`: `tradingview_feed` entry removed;
+  `charting.is_data_source` is now `False`; known-limits text updated
+  to 5 of 67 missing.
+- `tests/test_fallbacks.py` rewritten to aliases-only + a guard test
+  asserting `tradingview` is NOT registered. Both suites pass:
+  `test_metrics.py` ALL PASSED, `test_fallbacks.py` ALL PASSED.
+- `backend/data/tickers.csv`: **OTMT.CA removed** (68 → 67 tickers).
+  It was renamed Orascom Investment Holding in 2018 and OIH.CA is
+  already covered — a duplicate, not a gap.
+- `backend/data/sources.md` rewritten: TradingView section is
+  charts-only again (feed episode recorded as history); EKHO/QNBA/
+  SUCE/GTHE back to missing; OTMT listed as removed; ESRS permanently
+  missing (delisted Mar 2025; EODHD free-key signup NOT approved).
+
+**Pipeline re-run (registry v20261129-2052, generated 20:52 UTC):**
+full `run_pipeline.py` exit 0. Data-through date still **2026-11-26**
+(Yahoo had no 2026-11-29 bars at download time; ^CASE30's usual
+single bar is dated 2026-11-29). **Coverage: 62 OK / 5 missing / 0
+stale out of 67** — missing EKHO, QNBA, SUCE, GTHE, ESRS; MNHD via
+MASR.CA and PIOH via ASPI.CA (482 rows each); 29,403 rows total.
+Training universe is now **60 tickers, 25,680 rows** (was 58 / 24,824).
+**Opportunities: still 0**; suppressed = 60; alerts = 8.
+Market: breadth 25 adv / 29 dec / 7 unch, 19.7% above SMA50,
+turnover EGP 2.88B.
+
+**Walk-forward, target 5-day return > +2% (same protocol):**
+
+| Model | Hit | Sharpe | Max DD | AUC |
+|---|---:|---:|---:|---:|
+| LightGBM (best) | 0.595 | 3.047 | −0.196 | 0.513 |
+| LSTM (MLP fallback) | 0.621 | 2.251 | −0.193 | 0.513 |
+| Ensemble | 0.623 | 1.842 | −0.191 | — |
+| Random Forest | 0.651 | 1.187 | −0.171 | 0.513 |
+| XGBoost | 0.623 | 0.884 | −0.203 | 0.513 |
+
+Hybrid (LightGBM): hit **0.645**, Sharpe **2.784**, max DD −0.140
+(1,308 trades, total +0.813); TA-only: hit 0.594, Sharpe 3.945.
+Ranking by Sharpe: lightgbm > lstm > ensemble > random_forest >
+xgboost. LightGBM tuning from §12 kept (num_leaves 63,
+min_child_samples 50); hybrid gate and 0.55/0 thresholds untouched.
+
+**Honest caveats:** per-model Sharpe moved a lot with the universe
+change (XGBoost 2.30 → 0.88, LightGBM 2.64 → 3.05; its last fold is
+−3.10) — absolute Sharpe is noisy at ±0.5 or worse, and AUC is still
+0.51–0.52. The hybrid Sharpe (2.78) is *below* the §12 run's 3.40 on
+the same tuned model; the difference is the 2 extra tickers' rows,
+not a code change. Do not quote any single Sharpe as stable.
+
+**Two bugs found and fixed by this re-run:**
+1. `synthetic_index` crashed with `TypeError: Cannot join tz-naive
+   with tz-aware DatetimeIndex` — latent since the alias fallback was
+   wired: `yf.download` (batch) returns tz-naive dates while
+   `Ticker.history` (single-ticker alias fetch) returns tz-aware
+   Africa/Cairo dates. Fixed in `yfinance_adapter.py::_normalise`
+   (strip tz from the index). First run crashed after writing
+   `coverage.json` + price caches but before `market.json`/retrain;
+   fixed run completed end to end.
+2. **ORAS.CA is a stale Yahoo series, not a training ticker:** 482
+   rows but only 3 distinct closes and volume 0 on every row (flat,
+   untraded quote). Its features are all-NaN, so `train.py`'s
+   `dropna` removes it — it is in coverage (OK) but never in the
+   training universe or signals. Same in the old 58-ticker universe.
+   Recorded here; no code change made for it.
+
+## 14. How to run
 
 ```bash
 cd backend

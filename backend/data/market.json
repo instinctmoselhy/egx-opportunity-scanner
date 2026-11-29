@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-11-29T09:55:36.176938+00:00",
+  "generated_at": "2026-11-29T20:44:35.257501+00:00",
   "index": {
     "ticker": "^CASE30",
     "name_ar": "مؤشر إيجي إكس 30",
-    "last": 173.48090892587663,
-    "change_pct": -0.01,
+    "last": 172.3945499259723,
+    "change_pct": 0.02,
     "date": "2026-11-26",
     "is_proxy": true,
     "note": "Yahoo returns only today's bar for ^CASE30, so the index history/chart uses an equal-weighted proxy built from the real downloaded stock closes (base 100)."
   },
   "breadth": {
-    "advancers": 24,
+    "advancers": 25,
     "decliners": 29,
-    "unchanged": 6,
-    "total": 59,
-    "advance_decline_ratio": 0.83,
-    "pct_above_sma50": 20.3
+    "unchanged": 7,
+    "total": 61,
+    "advance_decline_ratio": 0.86,
+    "pct_above_sma50": 19.7
   },
   "sector_heatmap": [
     {
@@ -65,8 +65,8 @@
     },
     {
       "sector_ar": "خدمات مالية",
-      "count": 5,
-      "avg_change_pct": 0.14
+      "count": 6,
+      "avg_change_pct": 0.12
     },
     {
       "sector_ar": "إنشاءات",
@@ -80,8 +80,8 @@
     },
     {
       "sector_ar": "عقارات",
-      "count": 10,
-      "avg_change_pct": -0.21
+      "count": 11,
+      "avg_change_pct": -0.02
     },
     {
       "sector_ar": "مدفوعات",
@@ -189,6 +189,15 @@
       "volume": 23309349.0
     },
     {
+      "ticker": "MNHD.CA",
+      "name_ar": "مدينة مصر",
+      "sector": "Real Estate",
+      "sector_ar": "عقارات",
+      "change_pct": 1.93,
+      "close": 6.35,
+      "volume": 2771745.0
+    },
+    {
       "ticker": "EMFD.CA",
       "name_ar": "إعمار مصر",
       "sector": "Real Estate",
@@ -205,15 +214,6 @@
       "change_pct": 1.41,
       "close": 14.4,
       "volume": 1983414.0
-    },
-    {
-      "ticker": "ISPH.CA",
-      "name_ar": "ابن سينا فارما",
-      "sector": "Healthcare",
-      "sector_ar": "رعاية صحية",
-      "change_pct": 1.4,
-      "close": 10.17,
-      "volume": 4778860.0
     }
   ],
   "top_losers": [
@@ -308,6 +308,6 @@
       "volume": 60008.0
     }
   ],
-  "turnover_egp": 2860840875.2,
-  "tickers_covered": 59
+  "turnover_egp": 2882850169.25,
+  "tickers_covered": 61
 }

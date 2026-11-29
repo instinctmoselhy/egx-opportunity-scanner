@@ -19,6 +19,9 @@ class FetchResult:
     rows: int = 0
     status: str = "ok"  # ok | empty | stale | error
     error: str | None = None
+    # Provenance when the data came under a different symbol than the
+    # requested ticker, e.g. Yahoo rename alias "MASR.CA".
+    via: str | None = None
 
 
 class BaseAdapter(ABC):

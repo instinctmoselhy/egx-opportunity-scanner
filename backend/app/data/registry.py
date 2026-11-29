@@ -14,6 +14,10 @@ from .yfinance_adapter import YFinanceAdapter
 _ADAPTERS: dict[str, type[BaseAdapter]] = {
     "yfinance": YFinanceAdapter,
     "csv": CSVAdapter,
+    # TradingView is charts-only (frontend widget). It is NOT a data
+    # source: the TradingView data-feed adapter was removed 2026-11-29
+    # per Mohamed's decision. Yahoo (+ its rename aliases) is the only
+    # price-data source.
 }
 
 

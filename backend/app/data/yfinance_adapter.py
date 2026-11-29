@@ -36,6 +36,14 @@ def _normalise(df: pd.DataFrame) -> pd.DataFrame:
         df = df.rename(columns={"adj close": "close"})
     df = df.drop(columns=[c for c in ("adj close",) if c in df.columns], errors="ignore")
     df.index = pd.to_datetime(df.index)
+    # Normalise timezone: yf.download (batch) returns tz-naive dates
+    # while Ticker.history (single-ticker fetch, used for aliases and
+    # <30-row retries) returns tz-aware Africa/Cairo dates. Downstream
+    # code (synthetic_index, the parquet/CSV cache) treats dates as
+    # naive, so strip tz here — otherwise pd.concat in synthetic_index
+    # raises "Cannot join tz-naive with tz-aware DatetimeIndex".
+    if getattr(df.index, "tz", None) is not None:
+        df.index = df.index.tz_localize(None)
     df = df[~df.index.duplicated(keep="last")].sort_index()
     for c in ("open", "high", "low", "close", "volume"):
         if c in df.columns:

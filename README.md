@@ -33,31 +33,47 @@ signal, walk-forward model comparison, and backtests with Egyptian fees.
 - **Backtest:** 0.33% fees per side (0.25% commission + exchange/clearing)
   + 0.10% slippage. No signal is shown without its backtest stats.
 
-## Honest metrics (2026-11-29, data through 2026-11-26)
+## Honest metrics (2026-11-29 ~21:00 UTC, data through 2026-11-26)
 
-Walk-forward, 24,824 rows, 58 tickers, target = 5-day return > +2%:
+Walk-forward, 25,680 rows, 60 tickers, target = 5-day return > +2%.
+Latest retrain (registry v20261129-2052) after the TradingView feed was
+removed again and OTMT was dropped from the universe; LightGBM tuning
+(num_leaves 31→63, min_child 50) kept:
 
 | Model | Hit rate | Sharpe | Max DD | AUC |
 |---|---:|---:|---:|---:|
-| LightGBM (best) | 0.612 | 2.66 | −0.204 | 0.519 |
-| XGBoost | 0.624 | 2.30 | −0.214 | 0.517 |
-| LSTM (MLP fallback) | 0.612 | 2.21 | −0.221 | 0.515 |
-| Ensemble | 0.625 | 1.96 | −0.206 | — |
-| Random Forest | 0.650 | 0.65 | −0.186 | 0.514 |
+| LightGBM (best) | 0.595 | 3.05 | −0.196 | 0.513 |
+| LSTM (MLP fallback) | 0.621 | 2.25 | −0.193 | 0.513 |
+| Ensemble | 0.623 | 1.84 | −0.191 | — |
+| Random Forest | 0.651 | 1.19 | −0.171 | 0.513 |
+| XGBoost | 0.623 | 0.88 | −0.203 | 0.513 |
 
-Hybrid (ML+TA): hit **0.650**, Sharpe 2.28, max DD −0.170. TA-only: hit 0.594,
-Sharpe 4.01. AUC ≈ 0.51–0.52 throughout — the edge is real but weak.
-Precision ≈ 0.36, recall ≈ 0.19–0.33. Full detail in
-`backend/VERIFICATION.md`.
+Hybrid (ML+TA, LightGBM): hit **0.645**, Sharpe **2.78**, max DD −0.140.
+TA-only: hit 0.594, Sharpe 3.95. AUC ≈ 0.51 throughout — the edge
+is real but weak. Precision ≈ 0.35, recall ≈ 0.07–0.22. Earlier runs:
+evening §12 run had LightGBM Sharpe 2.64 / hybrid 0.645 / 3.40 and the
+morning run (11:05 UTC) 2.66 / hybrid 0.650 / 2.28 — kept in
+`backend/VERIFICATION.md` §6 and §12; the latest numbers are in §13.
+Caution: absolute Sharpe carries roughly ±0.5 of data/seed noise (it
+moved 2.66 → 2.06 on a plain re-download, and XGBoost fell 2.30 →
+0.88 when 2 tickers joined the universe), and the last fold Sharpe is
+still negative. Full detail in `backend/VERIFICATION.md`.
 
 **Opportunities on 2026-11-26: 0.** The market was broadly weak
-(breadth 24 advancers vs 29 decliners) and every ticker was suppressed
+(breadth 25 advancers vs 29 decliners) and every ticker was suppressed
 by the hybrid gate / quality filter (confidence ≥ 0.60, backtest Sharpe > 0,
 hit rate > 0.50). That is expected behaviour, not a bug — see
-`backend/data/suppressed.json`.
+`backend/data/suppressed.json` (60 suppressed).
 
-Coverage: 60 of 68 tickers OK, 8 missing on Yahoo (EKHO, MNHD, ESRS, SUCE,
-QNBA, PIOH, GTHE, OTMT) — recorded in `backend/data/coverage.json`.
+Coverage: **62 of 67 tickers OK**, 5 missing on Yahoo (EKHO, QNBA,
+SUCE, GTHE, ESRS) — recorded in `backend/data/coverage.json`.
+Yahoo renames MNHD→MASR and PIOH→ASPI are covered. OTMT was removed
+from the universe (renamed to OIH in 2018, already covered). ESRS is
+permanently missing (delisted Mar 2025; only path is a free EODHD key,
+not approved). ORAS.CA returns a flat zero-volume Yahoo series, so it
+is covered for prices but excluded from training. TradingView is
+charts-only — its data feed was added and removed again the same day
+(2026-11-29) per Mohamed's decision, and supplies no price data.
 `^CASE30` history on Yahoo is a single bar, so the index chart / relative
 strength use a labelled equal-weighted proxy built from real closes.
 

@@ -25,6 +25,8 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from app.config import DATA_DIR, DATA_SOURCE, REGISTRY_PATH, TICKERS_CSV
+from app.data.aliases import YAHOO_ALIASES
+from app.data.base import FetchResult
 from app.data.registry import get_adapter
 from app.db import init_db, save_prices
 from app.features.indicators import breadth, detect_anomalies, add_features
@@ -63,6 +65,21 @@ def download_all(period: str = "2y") -> tuple[dict, dict, list]:
     adapter = get_adapter()
     print(f"[pipeline] adapter={adapter.name} tickers={len(tickers)} period={period}", flush=True)
     results = adapter.fetch_batch(tickers, period=period)
+    # Fallback 1 — Yahoo renames (app/data/aliases.py): a ticker Yahoo
+    # dropped may still trade under a new symbol. Re-fetch under the new
+    # symbol, keep the ORIGINAL ticker as the key, record via= in
+    # coverage. Only for tickers the primary fetch missed, so the 60
+    # working tickers are untouched.
+    for old, new in YAHOO_ALIASES.items():
+        cur = results.get(old)
+        if old in tickers and new not in tickers and (cur is None or cur.df is None or cur.df.empty):
+            try:
+                res = adapter.fetch_history(new, period=period)
+            except Exception as e:  # pragma: no cover - defensive
+                res = FetchResult(old, pd.DataFrame(), adapter.name, 0, "error", str(e))
+            if res is not None and res.df is not None and not res.df.empty:
+                print(f"  ALIAS {old} -> {new}: {len(res.df)} rows", flush=True)
+                results[old] = FetchResult(old, res.df, res.source, res.rows, res.status, res.error, via=new)
     prices: dict[str, pd.DataFrame] = {}
     coverage: dict[str, dict] = {}
     now = datetime.now(timezone.utc)
@@ -83,7 +100,10 @@ def download_all(period: str = "2y") -> tuple[dict, dict, list]:
         status = "ok" if age_days <= STALE_DAYS else "stale"
         coverage[tk] = {"ticker": tk, "status": status, "rows": int(len(df)),
                         "last_date": str(last_date.date()), "age_days": int(age_days),
+                        "source": res.source,
                         "name_ar": meta.get(tk, {}).get("arabic_name", tk)}
+        if getattr(res, "via", None):
+            coverage[tk]["via"] = res.via
         prices[tk] = df
         print(f"  {'OK ' if status == 'ok' else 'STALE'} {tk}: {len(df)} rows, last {last_date.date()}", flush=True)
     return prices, coverage, meta

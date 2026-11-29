@@ -1,0 +1,271 @@
+{
+  "version": "v20261129-1105",
+  "trained_at": "2026-11-29T11:05:41.415136+00:00",
+  "models": {
+    "xgboost": {
+      "n_oos": 20685,
+      "hit_rate": 0.6244,
+      "sharpe": 2.303,
+      "max_drawdown": -0.2139,
+      "precision": 0.3583,
+      "recall": 0.1409,
+      "auc": 0.5168,
+      "fold_sharpes": [
+        1.915,
+        3.645,
+        5.554,
+        4.217,
+        -1.568
+      ],
+      "fold_hit_rates": [
+        0.655,
+        0.622,
+        0.601,
+        0.611,
+        0.633
+      ],
+      "stable": true,
+      "total_return": 0.5165,
+      "strategies": {
+        "ml_only": {
+          "n_trades": 2749,
+          "hit_rate": 0.6244,
+          "win_rate": 0.5107,
+          "sharpe": 2.303,
+          "max_drawdown": -0.2139,
+          "total_return": 0.5165,
+          "precision": 0.3583,
+          "recall": 0.1409
+        },
+        "ta_only": {
+          "n_trades": 5274,
+          "hit_rate": 0.594,
+          "win_rate": 0.5167,
+          "sharpe": 4.005,
+          "max_drawdown": -0.1758,
+          "total_return": 0.9209,
+          "precision": 0.3665,
+          "recall": 0.2765
+        },
+        "hybrid": {
+          "n_trades": 577,
+          "hit_rate": 0.6538,
+          "win_rate": 0.513,
+          "sharpe": 2.097,
+          "max_drawdown": -0.1511,
+          "total_return": 0.6805,
+          "precision": 0.3518,
+          "recall": 0.029
+        }
+      }
+    },
+    "lightgbm": {
+      "n_oos": 20685,
+      "hit_rate": 0.6121,
+      "sharpe": 2.66,
+      "max_drawdown": -0.2037,
+      "precision": 0.3589,
+      "recall": 0.188,
+      "auc": 0.5191,
+      "fold_sharpes": [
+        1.71,
+        5.756,
+        4.65,
+        4.206,
+        -1.694
+      ],
+      "fold_hit_rates": [
+        0.635,
+        0.624,
+        0.596,
+        0.602,
+        0.604
+      ],
+      "stable": true,
+      "total_return": 0.7521,
+      "strategies": {
+        "ml_only": {
+          "n_trades": 3661,
+          "hit_rate": 0.6121,
+          "win_rate": 0.5042,
+          "sharpe": 2.66,
+          "max_drawdown": -0.2037,
+          "total_return": 0.7521,
+          "precision": 0.3589,
+          "recall": 0.188
+        },
+        "ta_only": {
+          "n_trades": 5274,
+          "hit_rate": 0.594,
+          "win_rate": 0.5167,
+          "sharpe": 4.005,
+          "max_drawdown": -0.1758,
+          "total_return": 0.9209,
+          "precision": 0.3665,
+          "recall": 0.2765
+        },
+        "hybrid": {
+          "n_trades": 962,
+          "hit_rate": 0.6496,
+          "win_rate": 0.5114,
+          "sharpe": 2.279,
+          "max_drawdown": -0.1703,
+          "total_return": 0.6418,
+          "precision": 0.3659,
+          "recall": 0.0504
+        }
+      }
+    },
+    "random_forest": {
+      "n_oos": 20685,
+      "hit_rate": 0.6497,
+      "sharpe": 0.652,
+      "max_drawdown": -0.1862,
+      "precision": 0.3935,
+      "recall": 0.0674,
+      "auc": 0.5139,
+      "fold_sharpes": [
+        1.914,
+        1.081,
+        0.752,
+        2.766,
+        -1.853
+      ],
+      "fold_hit_rates": [
+        0.689,
+        0.624,
+        0.621,
+        0.619,
+        0.696
+      ],
+      "stable": true,
+      "total_return": 0.1262,
+      "strategies": {
+        "ml_only": {
+          "n_trades": 1197,
+          "hit_rate": 0.6497,
+          "win_rate": 0.538,
+          "sharpe": 0.652,
+          "max_drawdown": -0.1862,
+          "total_return": 0.1262,
+          "precision": 0.3935,
+          "recall": 0.0674
+        },
+        "ta_only": {
+          "n_trades": 5274,
+          "hit_rate": 0.594,
+          "win_rate": 0.5167,
+          "sharpe": 4.005,
+          "max_drawdown": -0.1758,
+          "total_return": 0.9209,
+          "precision": 0.3665,
+          "recall": 0.2765
+        },
+        "hybrid": {
+          "n_trades": 178,
+          "hit_rate": 0.6597,
+          "win_rate": 0.4831,
+          "sharpe": 0.481,
+          "max_drawdown": -0.2242,
+          "total_return": 0.0847,
+          "precision": 0.3596,
+          "recall": 0.0092
+        }
+      }
+    },
+    "lstm": {
+      "n_oos": 18588,
+      "hit_rate": 0.6124,
+      "sharpe": 2.213,
+      "max_drawdown": -0.2207,
+      "precision": 0.3607,
+      "recall": 0.1914,
+      "auc": 0.5151,
+      "fold_sharpes": [
+        3.161,
+        4.792,
+        0.382
+      ],
+      "fold_hit_rates": [
+        0.635,
+        0.619,
+        0.584
+      ],
+      "stable": true,
+      "total_return": 0.3782,
+      "strategies": {
+        "ml_only": {
+          "n_trades": 3330,
+          "hit_rate": 0.6124,
+          "win_rate": 0.5162,
+          "sharpe": 2.213,
+          "max_drawdown": -0.2207,
+          "total_return": 0.3782,
+          "precision": 0.3607,
+          "recall": 0.1914
+        },
+        "ta_only": {
+          "n_trades": 4746,
+          "hit_rate": 0.5954,
+          "win_rate": 0.5242,
+          "sharpe": 4.33,
+          "max_drawdown": -0.1758,
+          "total_return": 0.7754,
+          "precision": 0.3689,
+          "recall": 0.279
+        },
+        "hybrid": {
+          "n_trades": 880,
+          "hit_rate": 0.6536,
+          "win_rate": 0.5489,
+          "sharpe": 2.221,
+          "max_drawdown": -0.144,
+          "total_return": 0.3775,
+          "precision": 0.408,
+          "recall": 0.0572
+        }
+      }
+    },
+    "ensemble": {
+      "note": "ensemble metrics = mean of member walk-forward metrics",
+      "hit_rate": 0.6247,
+      "sharpe": 1.957,
+      "max_drawdown": -0.2061,
+      "n_oos": 80643,
+      "stable": true,
+      "strategies": {
+        "ml_only": {
+          "hit_rate": 0.6247,
+          "win_rate": 0.5173,
+          "sharpe": 1.957,
+          "max_drawdown": -0.2061,
+          "total_return": 0.4433,
+          "n_trades": 2734
+        },
+        "ta_only": {
+          "hit_rate": 0.5944,
+          "win_rate": 0.5186,
+          "sharpe": 4.0862,
+          "max_drawdown": -0.1758,
+          "total_return": 0.8845,
+          "n_trades": 5142
+        },
+        "hybrid": {
+          "hit_rate": 0.6542,
+          "win_rate": 0.5141,
+          "sharpe": 1.7695,
+          "max_drawdown": -0.1724,
+          "total_return": 0.4461,
+          "n_trades": 649
+        }
+      }
+    }
+  },
+  "best_model": "lightgbm",
+  "active_model": "ensemble",
+  "history": [
+    "v20261129-0951",
+    "v20261129-1021",
+    "v20261129-1037"
+  ]
+}

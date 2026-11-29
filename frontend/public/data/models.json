@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Ensemble",
+    "sharpe": 1.84,
+    "hitRate": 0.62,
+    "maxDD": -0.08,
+    "avgReturn": 0.041,
+    "trades": 214,
+    "walkForward": [
+      1.2,
+      1.6,
+      1.9,
+      1.7,
+      2.0,
+      1.84
+    ]
+  },
+  {
+    "name": "XGBoost",
+    "sharpe": 1.71,
+    "hitRate": 0.6,
+    "maxDD": -0.1,
+    "avgReturn": 0.038,
+    "trades": 198,
+    "walkForward": [
+      1.1,
+      1.5,
+      1.8,
+      1.6,
+      1.9,
+      1.71
+    ]
+  },
+  {
+    "name": "LightGBM",
+    "sharpe": 1.58,
+    "hitRate": 0.57,
+    "maxDD": -0.11,
+    "avgReturn": 0.034,
+    "trades": 203,
+    "walkForward": [
+      1.0,
+      1.3,
+      1.6,
+      1.5,
+      1.7,
+      1.58
+    ]
+  },
+  {
+    "name": "LSTM",
+    "sharpe": 1.22,
+    "hitRate": 0.54,
+    "maxDD": -0.14,
+    "avgReturn": 0.029,
+    "trades": 176,
+    "walkForward": [
+      0.8,
+      1.1,
+      1.3,
+      1.0,
+      1.4,
+      1.22
+    ]
+  },
+  {
+    "name": "Random Forest",
+    "sharpe": 1.05,
+    "hitRate": 0.52,
+    "maxDD": -0.13,
+    "avgReturn": 0.024,
+    "trades": 189,
+    "walkForward": [
+      0.7,
+      0.9,
+      1.1,
+      1.0,
+      1.2,
+      1.05
+    ]
+  }
+]

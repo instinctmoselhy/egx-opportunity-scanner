@@ -1,0 +1,66 @@
+{
+  "egx30": 31245.6,
+  "egx30ChangePct": 1.24,
+  "turnover": 2840000000,
+  "advancers": 96,
+  "decliners": 58,
+  "unchanged": 34,
+  "date": "2026-11-29",
+  "tickers": [
+    {
+      "ticker": "COMI",
+      "nameAr": "البنك التجاري الدولي",
+      "nameEn": "Commercial International Bank",
+      "sector": "Banks",
+      "sectorAr": "بنوك",
+      "price": 88.4,
+      "changePct": 2.1,
+      "volume": 4230000,
+      "turnover": 374000000
+    },
+    {
+      "ticker": "ETEL",
+      "nameAr": "المصرية للاتصالات",
+      "nameEn": "Telecom Egypt",
+      "sector": "Telecom",
+      "sectorAr": "اتصالات",
+      "price": 42.15,
+      "changePct": 1.4,
+      "volume": 1850000,
+      "turnover": 78000000
+    },
+    {
+      "ticker": "TMGH",
+      "nameAr": "طلعت مصطفى القابضة",
+      "nameEn": "Talaat Moustafa Group",
+      "sector": "Real Estate",
+      "sectorAr": "عقارات",
+      "price": 61.2,
+      "changePct": 3.8,
+      "volume": 5120000,
+      "turnover": 313000000
+    },
+    {
+      "ticker": "FWRY",
+      "nameAr": "فوري لتكنولوجيا البنوك",
+      "nameEn": "Fawry",
+      "sector": "Fintech",
+      "sectorAr": "تكنولوجيا مالية",
+      "price": 9.85,
+      "changePct": 4.6,
+      "volume": 8900000,
+      "turnover": 88000000
+    },
+    {
+      "ticker": "SWDY",
+      "nameAr": "السويدي إليكتريك",
+      "nameEn": "Elsewedy Electric",
+      "sector": "Industrials",
+      "sectorAr": "صناعة",
+      "price": 96.5,
+      "changePct": 2.7,
+      "volume": 1680000,
+      "turnover": 162000000
+    }
+  ]
+}

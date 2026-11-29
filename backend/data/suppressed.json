@@ -1,0 +1,587 @@
+{
+  "generated_at": "2026-11-29T11:06:09.917577+00:00",
+  "count": 58,
+  "note": "Tickers the hybrid agreement gate / consistency checks rejected — never shown as buys.",
+  "suppressed": [
+    {
+      "ticker": "ABUK.CA",
+      "name_ar": "أبو قير للأسمدة",
+      "reason": "hybrid prob 0.30 below 0.55",
+      "ml_prob": 0.2996,
+      "ta_score": 29.0,
+      "hybrid_prob": 0.2958,
+      "hybrid_return": -0.0095,
+      "agreement": true
+    },
+    {
+      "ticker": "ACGC.CA",
+      "name_ar": "العربية لحليج الأقطان",
+      "reason": "disagreement: ML says down but TA says up (score 71)",
+      "ml_prob": 0.3937,
+      "ta_score": 71.0,
+      "hybrid_prob": 0.5061,
+      "hybrid_return": 0.0127,
+      "agreement": false
+    },
+    {
+      "ticker": "ADIB.CA",
+      "name_ar": "مصرف أبو ظبي الإسلامي",
+      "reason": "hybrid prob 0.32 below 0.55",
+      "ml_prob": 0.3442,
+      "ta_score": 28.0,
+      "hybrid_prob": 0.3185,
+      "hybrid_return": -0.0049,
+      "agreement": true
+    },
+    {
+      "ticker": "AJWA.CA",
+      "name_ar": "أجوا للصناعات الغذائية",
+      "reason": "hybrid prob 0.33 below 0.55",
+      "ml_prob": 0.2506,
+      "ta_score": 46.0,
+      "hybrid_prob": 0.3344,
+      "hybrid_return": -0.0046,
+      "agreement": true
+    },
+    {
+      "ticker": "AMER.CA",
+      "name_ar": "عامر جروب",
+      "reason": "hybrid prob 0.39 below 0.55",
+      "ml_prob": 0.4507,
+      "ta_score": 31.0,
+      "hybrid_prob": 0.3944,
+      "hybrid_return": -0.0021,
+      "agreement": true
+    },
+    {
+      "ticker": "AMOC.CA",
+      "name_ar": "أموك",
+      "reason": "hybrid prob 0.39 below 0.55",
+      "ml_prob": 0.3886,
+      "ta_score": 38.0,
+      "hybrid_prob": 0.3852,
+      "hybrid_return": 0.0004,
+      "agreement": true
+    },
+    {
+      "ticker": "ASCM.CA",
+      "name_ar": "أسيك للتعدين",
+      "reason": "hybrid prob 0.38 below 0.55",
+      "ml_prob": 0.3534,
+      "ta_score": 42.0,
+      "hybrid_prob": 0.3801,
+      "hybrid_return": 0.0049,
+      "agreement": true
+    },
+    {
+      "ticker": "BINV.CA",
+      "name_ar": "بي إنفستمنتس",
+      "reason": "hybrid prob 0.35 below 0.55",
+      "ml_prob": 0.3173,
+      "ta_score": 41.0,
+      "hybrid_prob": 0.3544,
+      "hybrid_return": -0.0015,
+      "agreement": true
+    },
+    {
+      "ticker": "BTFH.CA",
+      "name_ar": "بلتون القابضة",
+      "reason": "hybrid prob 0.39 below 0.55",
+      "ml_prob": 0.4237,
+      "ta_score": 34.0,
+      "hybrid_prob": 0.3902,
+      "hybrid_return": -0.0107,
+      "agreement": true
+    },
+    {
+      "ticker": "CCAP.CA",
+      "name_ar": "القلعة القابضة",
+      "reason": "hybrid prob 0.38 below 0.55",
+      "ml_prob": 0.4239,
+      "ta_score": 31.0,
+      "hybrid_prob": 0.3783,
+      "hybrid_return": 0.0027,
+      "agreement": true
+    },
+    {
+      "ticker": "CERA.CA",
+      "name_ar": "سيراميكا ريماس",
+      "reason": "hybrid prob 0.36 below 0.55",
+      "ml_prob": 0.3662,
+      "ta_score": 35.0,
+      "hybrid_prob": 0.3597,
+      "hybrid_return": -0.0024,
+      "agreement": true
+    },
+    {
+      "ticker": "CICH.CA",
+      "name_ar": "سي آي كابيتال",
+      "reason": "hybrid prob 0.34 below 0.55",
+      "ml_prob": 0.3715,
+      "ta_score": 29.0,
+      "hybrid_prob": 0.3389,
+      "hybrid_return": 0.0007,
+      "agreement": true
+    },
+    {
+      "ticker": "CIEB.CA",
+      "name_ar": "كريدي أجريكول مصر",
+      "reason": "hybrid prob 0.35 below 0.55",
+      "ml_prob": 0.3359,
+      "ta_score": 37.0,
+      "hybrid_prob": 0.3495,
+      "hybrid_return": -0.0039,
+      "agreement": true
+    },
+    {
+      "ticker": "CLHO.CA",
+      "name_ar": "مستشفى كليوباترا",
+      "reason": "hybrid prob 0.41 below 0.55",
+      "ml_prob": 0.3703,
+      "ta_score": 47.0,
+      "hybrid_prob": 0.4102,
+      "hybrid_return": -0.0011,
+      "agreement": true
+    },
+    {
+      "ticker": "COMI.CA",
+      "name_ar": "البنك التجاري الدولي",
+      "reason": "hybrid prob 0.30 below 0.55",
+      "ml_prob": 0.2971,
+      "ta_score": 30.0,
+      "hybrid_prob": 0.2983,
+      "hybrid_return": -0.0096,
+      "agreement": true
+    },
+    {
+      "ticker": "DOMT.CA",
+      "name_ar": "دومتي",
+      "reason": "hybrid prob 0.39 below 0.55",
+      "ml_prob": 0.2953,
+      "ta_score": 53.0,
+      "hybrid_prob": 0.3892,
+      "hybrid_return": 0.003,
+      "agreement": true
+    },
+    {
+      "ticker": "DSCW.CA",
+      "name_ar": "الدلتا للسكر",
+      "reason": "hybrid prob 0.27 below 0.55",
+      "ml_prob": 0.3234,
+      "ta_score": 20.0,
+      "hybrid_prob": 0.274,
+      "hybrid_return": -0.0123,
+      "agreement": true
+    },
+    {
+      "ticker": "EAST.CA",
+      "name_ar": "الشرقية للدخان",
+      "reason": "hybrid prob 0.39 below 0.55",
+      "ml_prob": 0.3336,
+      "ta_score": 47.0,
+      "hybrid_prob": 0.3882,
+      "hybrid_return": 0.0041,
+      "agreement": true
+    },
+    {
+      "ticker": "EFIC.CA",
+      "name_ar": "المالية والصناعية المصرية",
+      "reason": "hybrid prob 0.26 below 0.55",
+      "ml_prob": 0.222,
+      "ta_score": 31.0,
+      "hybrid_prob": 0.2572,
+      "hybrid_return": -0.0109,
+      "agreement": true
+    },
+    {
+      "ticker": "EFID.CA",
+      "name_ar": "إيديتا",
+      "reason": "hybrid prob 0.41 below 0.55",
+      "ml_prob": 0.3298,
+      "ta_score": 54.0,
+      "hybrid_prob": 0.4139,
+      "hybrid_return": -0.0019,
+      "agreement": true
+    },
+    {
+      "ticker": "EFIH.CA",
+      "name_ar": "إي فاينانس",
+      "reason": "disagreement: ML says down but TA says up (score 64)",
+      "ml_prob": 0.336,
+      "ta_score": 64.0,
+      "hybrid_prob": 0.4873,
+      "hybrid_return": 0.0107,
+      "agreement": false
+    },
+    {
+      "ticker": "EGAL.CA",
+      "name_ar": "مصر للألومنيوم",
+      "reason": "hybrid prob 0.24 below 0.55",
+      "ml_prob": 0.225,
+      "ta_score": 25.0,
+      "hybrid_prob": 0.235,
+      "hybrid_return": -0.0272,
+      "agreement": true
+    },
+    {
+      "ticker": "EGCH.CA",
+      "name_ar": "كيما",
+      "reason": "hybrid prob 0.39 below 0.55",
+      "ml_prob": 0.4234,
+      "ta_score": 35.0,
+      "hybrid_prob": 0.3941,
+      "hybrid_return": 0.005,
+      "agreement": true
+    },
+    {
+      "ticker": "EGTS.CA",
+      "name_ar": "المصرية للمنتجعات السياحية",
+      "reason": "hybrid prob 0.34 below 0.55",
+      "ml_prob": 0.3919,
+      "ta_score": 26.0,
+      "hybrid_prob": 0.3391,
+      "hybrid_return": -0.0093,
+      "agreement": true
+    },
+    {
+      "ticker": "EHDR.CA",
+      "name_ar": "المهندس للتأمين",
+      "reason": "hybrid prob 0.35 below 0.55",
+      "ml_prob": 0.3115,
+      "ta_score": 42.0,
+      "hybrid_prob": 0.3549,
+      "hybrid_return": 0.0012,
+      "agreement": true
+    },
+    {
+      "ticker": "ELEC.CA",
+      "name_ar": "المصرية للصناعات الكهربائية",
+      "reason": "hybrid prob 0.30 below 0.55",
+      "ml_prob": 0.3003,
+      "ta_score": 30.0,
+      "hybrid_prob": 0.3002,
+      "hybrid_return": -0.0093,
+      "agreement": true
+    },
+    {
+      "ticker": "ELKA.CA",
+      "name_ar": "القاهرة للإسكان",
+      "reason": "hybrid prob 0.31 below 0.55",
+      "ml_prob": 0.3529,
+      "ta_score": 25.0,
+      "hybrid_prob": 0.3118,
+      "hybrid_return": -0.0126,
+      "agreement": true
+    },
+    {
+      "ticker": "ELSH.CA",
+      "name_ar": "الشمس للإسكان",
+      "reason": "hybrid prob 0.35 below 0.55",
+      "ml_prob": 0.3186,
+      "ta_score": 39.0,
+      "hybrid_prob": 0.3472,
+      "hybrid_return": -0.0051,
+      "agreement": true
+    },
+    {
+      "ticker": "EMFD.CA",
+      "name_ar": "إعمار مصر",
+      "reason": "hybrid prob 0.31 below 0.55",
+      "ml_prob": 0.2958,
+      "ta_score": 34.0,
+      "hybrid_prob": 0.3135,
+      "hybrid_return": -0.005,
+      "agreement": true
+    },
+    {
+      "ticker": "ETEL.CA",
+      "name_ar": "المصرية للاتصالات",
+      "reason": "disagreement: ML says down but TA says up (score 60)",
+      "ml_prob": 0.3259,
+      "ta_score": 60.0,
+      "hybrid_prob": 0.4807,
+      "hybrid_return": 0.0043,
+      "agreement": false
+    },
+    {
+      "ticker": "EXPA.CA",
+      "name_ar": "بنك تنمية الصادرات",
+      "reason": "hybrid prob 0.37 below 0.55",
+      "ml_prob": 0.3563,
+      "ta_score": 38.0,
+      "hybrid_prob": 0.3658,
+      "hybrid_return": -0.005,
+      "agreement": true
+    },
+    {
+      "ticker": "FAIT.CA",
+      "name_ar": "بنك فيصل الإسلامي",
+      "reason": "disagreement: ML says down but TA says up (score 68)",
+      "ml_prob": 0.339,
+      "ta_score": 68.0,
+      "hybrid_prob": 0.4926,
+      "hybrid_return": 0.0147,
+      "agreement": false
+    },
+    {
+      "ticker": "FWRY.CA",
+      "name_ar": "فوري",
+      "reason": "hybrid prob 0.33 below 0.55",
+      "ml_prob": 0.3379,
+      "ta_score": 33.0,
+      "hybrid_prob": 0.3348,
+      "hybrid_return": -0.0046,
+      "agreement": true
+    },
+    {
+      "ticker": "GBCO.CA",
+      "name_ar": "جي بي كورب",
+      "reason": "hybrid prob 0.42 below 0.55",
+      "ml_prob": 0.419,
+      "ta_score": 43.0,
+      "hybrid_prob": 0.4234,
+      "hybrid_return": 0.0076,
+      "agreement": true
+    },
+    {
+      "ticker": "HDBK.CA",
+      "name_ar": "بنك التعمير والإسكان",
+      "reason": "hybrid prob 0.38 below 0.55",
+      "ml_prob": 0.2987,
+      "ta_score": 50.0,
+      "hybrid_prob": 0.3792,
+      "hybrid_return": 0.0009,
+      "agreement": true
+    },
+    {
+      "ticker": "HELI.CA",
+      "name_ar": "مصر الجديدة للإسكان",
+      "reason": "hybrid prob 0.33 below 0.55",
+      "ml_prob": 0.3598,
+      "ta_score": 28.0,
+      "hybrid_prob": 0.3279,
+      "hybrid_return": -0.004,
+      "agreement": true
+    },
+    {
+      "ticker": "HRHO.CA",
+      "name_ar": "إي إف جي القابضة",
+      "reason": "disagreement: ML says down but TA says up (score 68)",
+      "ml_prob": 0.3818,
+      "ta_score": 68.0,
+      "hybrid_prob": 0.5003,
+      "hybrid_return": 0.0091,
+      "agreement": false
+    },
+    {
+      "ticker": "ISPH.CA",
+      "name_ar": "ابن سينا فارما",
+      "reason": "hybrid prob 0.37 below 0.55",
+      "ml_prob": 0.3589,
+      "ta_score": 38.0,
+      "hybrid_prob": 0.3673,
+      "hybrid_return": -0.0056,
+      "agreement": true
+    },
+    {
+      "ticker": "JUFO.CA",
+      "name_ar": "جهينة",
+      "reason": "hybrid prob 0.38 below 0.55",
+      "ml_prob": 0.4307,
+      "ta_score": 31.0,
+      "hybrid_prob": 0.3824,
+      "hybrid_return": -0.002,
+      "agreement": true
+    },
+    {
+      "ticker": "LCSW.CA",
+      "name_ar": "ليسيكو مصر",
+      "reason": "disagreement: ML says down but TA says up (score 65)",
+      "ml_prob": 0.392,
+      "ta_score": 65.0,
+      "hybrid_prob": 0.4986,
+      "hybrid_return": 0.007,
+      "agreement": false
+    },
+    {
+      "ticker": "MCQE.CA",
+      "name_ar": "مصر للأسمنت قنا",
+      "reason": "hybrid prob 0.32 below 0.55",
+      "ml_prob": 0.2535,
+      "ta_score": 43.0,
+      "hybrid_prob": 0.3241,
+      "hybrid_return": -0.0022,
+      "agreement": true
+    },
+    {
+      "ticker": "MCRO.CA",
+      "name_ar": "ماكرو جروب",
+      "reason": "hybrid prob 0.30 below 0.55",
+      "ml_prob": 0.2863,
+      "ta_score": 33.0,
+      "hybrid_prob": 0.3038,
+      "hybrid_return": -0.0117,
+      "agreement": true
+    },
+    {
+      "ticker": "MENA.CA",
+      "name_ar": "مينا للاستثمار السياحي",
+      "reason": "disagreement: ML says down but TA says up (score 68)",
+      "ml_prob": 0.3275,
+      "ta_score": 68.0,
+      "hybrid_prob": 0.4906,
+      "hybrid_return": 0.0075,
+      "agreement": false
+    },
+    {
+      "ticker": "MFPC.CA",
+      "name_ar": "مصر لإنتاج الأسمدة",
+      "reason": "hybrid prob 0.29 below 0.55",
+      "ml_prob": 0.2905,
+      "ta_score": 29.0,
+      "hybrid_prob": 0.2903,
+      "hybrid_return": -0.0104,
+      "agreement": true
+    },
+    {
+      "ticker": "OCDI.CA",
+      "name_ar": "سوديك",
+      "reason": "hybrid prob 0.28 below 0.55",
+      "ml_prob": 0.3297,
+      "ta_score": 20.0,
+      "hybrid_prob": 0.2778,
+      "hybrid_return": -0.0108,
+      "agreement": true
+    },
+    {
+      "ticker": "OIH.CA",
+      "name_ar": "أوراسكوم للاستثمار",
+      "reason": "hybrid prob 0.31 below 0.55",
+      "ml_prob": 0.3559,
+      "ta_score": 23.0,
+      "hybrid_prob": 0.3056,
+      "hybrid_return": -0.0126,
+      "agreement": true
+    },
+    {
+      "ticker": "OLFI.CA",
+      "name_ar": "عبور لاند",
+      "reason": "hybrid prob 0.41 below 0.55",
+      "ml_prob": 0.3352,
+      "ta_score": 51.0,
+      "hybrid_prob": 0.4051,
+      "hybrid_return": 0.003,
+      "agreement": true
+    },
+    {
+      "ticker": "ORHD.CA",
+      "name_ar": "أوراسكوم للتنمية",
+      "reason": "hybrid prob 0.49 below 0.55",
+      "ml_prob": 0.5063,
+      "ta_score": 46.0,
+      "hybrid_prob": 0.4878,
+      "hybrid_return": 0.009,
+      "agreement": true
+    },
+    {
+      "ticker": "ORWE.CA",
+      "name_ar": "النساجون الشرقيون",
+      "reason": "hybrid prob 0.37 below 0.55",
+      "ml_prob": 0.34,
+      "ta_score": 41.0,
+      "hybrid_prob": 0.368,
+      "hybrid_return": 0.0015,
+      "agreement": true
+    },
+    {
+      "ticker": "PHDC.CA",
+      "name_ar": "بالم هيلز",
+      "reason": "hybrid prob 0.32 below 0.55",
+      "ml_prob": 0.3189,
+      "ta_score": 32.0,
+      "hybrid_prob": 0.3193,
+      "hybrid_return": -0.0046,
+      "agreement": true
+    },
+    {
+      "ticker": "PRCL.CA",
+      "name_ar": "برايم القابضة",
+      "reason": "disagreement: ML says up but TA says down (score 34)",
+      "ml_prob": 0.5551,
+      "ta_score": 34.0,
+      "hybrid_prob": 0.4907,
+      "hybrid_return": 0.0084,
+      "agreement": false
+    },
+    {
+      "ticker": "RAYA.CA",
+      "name_ar": "راية القابضة",
+      "reason": "hybrid prob 0.40 below 0.55",
+      "ml_prob": 0.3225,
+      "ta_score": 51.0,
+      "hybrid_prob": 0.3975,
+      "hybrid_return": -0.0024,
+      "agreement": true
+    },
+    {
+      "ticker": "RMDA.CA",
+      "name_ar": "راميدا",
+      "reason": "hybrid prob 0.32 below 0.55",
+      "ml_prob": 0.3737,
+      "ta_score": 23.0,
+      "hybrid_prob": 0.3162,
+      "hybrid_return": -0.006,
+      "agreement": true
+    },
+    {
+      "ticker": "SAUD.CA",
+      "name_ar": "بنك قناة السويس",
+      "reason": "hybrid prob 0.40 below 0.55",
+      "ml_prob": 0.3312,
+      "ta_score": 51.0,
+      "hybrid_prob": 0.4027,
+      "hybrid_return": 0.0006,
+      "agreement": true
+    },
+    {
+      "ticker": "SKPC.CA",
+      "name_ar": "سيدي كرير للبتروكيماويات",
+      "reason": "hybrid prob 0.37 below 0.55",
+      "ml_prob": 0.373,
+      "ta_score": 36.0,
+      "hybrid_prob": 0.3678,
+      "hybrid_return": 0.0012,
+      "agreement": true
+    },
+    {
+      "ticker": "SWDY.CA",
+      "name_ar": "السويدي إليكتريك",
+      "reason": "hybrid prob 0.37 below 0.55",
+      "ml_prob": 0.3093,
+      "ta_score": 47.0,
+      "hybrid_prob": 0.3736,
+      "hybrid_return": -0.0009,
+      "agreement": true
+    },
+    {
+      "ticker": "TMGH.CA",
+      "name_ar": "طلعت مصطفى",
+      "reason": "hybrid prob 0.32 below 0.55",
+      "ml_prob": 0.3156,
+      "ta_score": 33.0,
+      "hybrid_prob": 0.3214,
+      "hybrid_return": -0.0036,
+      "agreement": true
+    },
+    {
+      "ticker": "UEFM.CA",
+      "name_ar": "المتحدة للإسكان",
+      "reason": "hybrid prob 0.26 below 0.55",
+      "ml_prob": 0.1759,
+      "ta_score": 39.0,
+      "hybrid_prob": 0.2615,
+      "hybrid_return": -0.0128,
+      "agreement": true
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: egx
+      POSTGRES_PASSWORD: egx_password
+      POSTGRES_DB: egx
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://egx:egx_password@postgres:5432/egx
+      DATA_SOURCE: yfinance
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/data:/app/data
+    depends_on:
+      - postgres
+
+  # Frontend is built by a separate agent; placeholder until then.
+  frontend:
+    image: node:20-alpine
+    command: ["sh", "-c", "echo frontend placeholder; sleep infinity"]
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:

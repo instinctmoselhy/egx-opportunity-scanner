@@ -1,0 +1,69 @@
+ticker,arabic_name,english_name,sector,sector_ar,is_index
+COMI.CA,البنك التجاري الدولي,Commercial International Bank (CIB),Banks,بنوك,0
+ETEL.CA,المصرية للاتصالات,Telecom Egypt,Telecom,اتصالات,0
+EFIH.CA,إي فاينانس,e-finance for Digital Operations,Financial Services,خدمات مالية,0
+TMGH.CA,طلعت مصطفى,Talaat Moustafa Group,Real Estate,عقارات,0
+ORAS.CA,أوراسكوم للإنشاءات,Orascom Construction,Construction,إنشاءات,0
+ORWE.CA,النساجون الشرقيون,Oriental Weavers,Textiles,منسوجات,0
+AMOC.CA,أموك,Alexandria Mineral Oils,Oil & Gas,نفط وغاز,0
+EAST.CA,الشرقية للدخان,Eastern Company,Tobacco,تبغ,0
+ABUK.CA,أبو قير للأسمدة,Abu Qir Fertilizers,Chemicals,كيماويات وأسمدة,0
+MFPC.CA,مصر لإنتاج الأسمدة,Misr Fertilizers Production (MOPCO),Chemicals,كيماويات وأسمدة,0
+EKHO.CA,المصرية الكويتية القابضة,Egyptian Kuwaiti Holding,Holding,قابضة,0
+SWDY.CA,السويدي إليكتريك,Elsewedy Electric,Industrials,صناعات,0
+CIEB.CA,كريدي أجريكول مصر,Credit Agricole Egypt,Banks,بنوك,0
+HRHO.CA,إي إف جي القابضة,EFG Holding,Financial Services,خدمات مالية,0
+JUFO.CA,جهينة,Juhayna Food Industries,Food,أغذية,0
+DOMT.CA,دومتي,Arabian Food Industries (Domty),Food,أغذية,0
+FWRY.CA,فوري,Fawry for Banking & Payment Technology,Financial Services,مدفوعات,0
+BTFH.CA,بلتون القابضة,Beltone Holding,Financial Services,خدمات مالية,0
+GBCO.CA,جي بي كورب,GB Corp,Automotive,سيارات,0
+HELI.CA,مصر الجديدة للإسكان,Heliopolis Housing,Real Estate,عقارات,0
+MNHD.CA,مدينة مصر,Madinet Masr Housing,Real Estate,عقارات,0
+EMFD.CA,إعمار مصر,Emaar Misr for Development,Real Estate,عقارات,0
+PHDC.CA,بالم هيلز,Palm Hills Developments,Real Estate,عقارات,0
+ORHD.CA,أوراسكوم للتنمية,Orascom Development Holding,Real Estate,عقارات,0
+OCDI.CA,سوديك,Sixth of October Development (SODIC),Real Estate,عقارات,0
+CCAP.CA,القلعة القابضة,Qalaa Holdings,Holding,قابضة,0
+ESRS.CA,حديد عز,Ezz Steel,Basic Materials,مواد أساسية,0
+EGAL.CA,مصر للألومنيوم,Egypt Aluminium,Basic Materials,مواد أساسية,0
+MCQE.CA,مصر للأسمنت قنا,Misr Cement Qena,Building Materials,مواد بناء,0
+SUCE.CA,أسمنت السويس,Suez Cement,Building Materials,مواد بناء,0
+ISPH.CA,ابن سينا فارما,Ibnsina Pharma,Healthcare,رعاية صحية,0
+RMDA.CA,راميدا,Rameda Pharmaceuticals,Healthcare,رعاية صحية,0
+ADIB.CA,مصرف أبو ظبي الإسلامي,ADIB Egypt,Banks,بنوك,0
+FAIT.CA,بنك فيصل الإسلامي,Faisal Islamic Bank,Banks,بنوك,0
+QNBA.CA,قطر الوطني الأهلي,QNB Alahli,Banks,بنوك,0
+SAUD.CA,بنك قناة السويس,Suez Canal Bank,Banks,بنوك,0
+EXPA.CA,بنك تنمية الصادرات,Export Development Bank of Egypt,Banks,بنوك,0
+HDBK.CA,بنك التعمير والإسكان,Housing & Development Bank,Banks,بنوك,0
+BINV.CA,بي إنفستمنتس,B Investments Holding,Holding,قابضة,0
+CLHO.CA,مستشفى كليوباترا,Cleopatra Hospital,Healthcare,رعاية صحية,0
+MCRO.CA,ماكرو جروب,Macro Group Pharmaceuticals,Healthcare,رعاية صحية,0
+CICH.CA,سي آي كابيتال,CI Capital Holding,Financial Services,خدمات مالية,0
+OIH.CA,أوراسكوم للاستثمار,Orascom Investment Holding,Holding,قابضة,0
+AMER.CA,عامر جروب,Amer Group Holding,Real Estate,عقارات,0
+LCSW.CA,ليسيكو مصر,Lecico Egypt,Building Materials,مواد بناء,0
+OLFI.CA,عبور لاند,Obour Land for Food Industries,Food,أغذية,0
+EFID.CA,إيديتا,Edita Food Industries,Food,أغذية,0
+AJWA.CA,أجوا للصناعات الغذائية,Ajwa for Food Industries,Food,أغذية,0
+ELSH.CA,الشمس للإسكان,El Shams Housing,Real Estate,عقارات,0
+ELKA.CA,القاهرة للإسكان,Cairo Housing & Development,Real Estate,عقارات,0
+ACGC.CA,العربية لحليج الأقطان,Arab Cotton Ginning,Textiles,منسوجات,0
+PRCL.CA,برايم القابضة,Prime Holding,Financial Services,خدمات مالية,0
+EHDR.CA,المهندس للتأمين,Mohandes Insurance,Insurance,تأمين,0
+EGTS.CA,المصرية للمنتجعات السياحية,Egyptian Resorts,Tourism,سياحة,0
+RAYA.CA,راية القابضة,Raya Holding,Holding,قابضة,0
+SKPC.CA,سيدي كرير للبتروكيماويات,Sidi Kerir Petrochemicals,Chemicals,كيماويات,0
+EGCH.CA,كيما,Egyptian Chemical Industries (KIMA),Chemicals,كيماويات,0
+ASCM.CA,أسيك للتعدين,Asec Company for Mining,Basic Materials,تعدين,0
+DSCW.CA,الدلتا للسكر,Delta Sugar,Food,أغذية,0
+UEFM.CA,المتحدة للإسكان,United Housing & Development,Real Estate,عقارات,0
+PIOH.CA,بايونيرز القابضة,Pioneers Holding,Financial Services,خدمات مالية,0
+ELEC.CA,المصرية للصناعات الكهربائية,Egyptian Electrical Industries,Industrials,صناعات,0
+CERA.CA,سيراميكا ريماس,Ceramica Remas,Building Materials,مواد بناء,0
+MENA.CA,مينا للاستثمار السياحي,Mena Touristic & Real Estate Investment,Tourism,سياحة,0
+GTHE.CA,جلوبال تليكوم,Global Telecom Holding,Telecom,اتصالات,0
+OTMT.CA,أوراسكوم للاتصالات والإعلام,Orascom Telecom Media and Technology,Telecom,اتصالات,0
+EFIC.CA,المالية والصناعية المصرية,Egyptian Financial & Industrial,Chemicals,كيماويات,0
+^CASE30,مؤشر إيجي إكس 30,EGX 30 Index,Index,مؤشر,1

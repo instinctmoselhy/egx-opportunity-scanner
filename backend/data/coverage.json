@@ -1,0 +1,547 @@
+{
+  "generated_at": "2026-11-29T09:55:36.041013+00:00",
+  "source": "yfinance",
+  "total_tickers": 68,
+  "ok": 60,
+  "stale": 0,
+  "missing": 8,
+  "note": null,
+  "tickers": {
+    "COMI.CA": {
+      "ticker": "COMI.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "البنك التجاري الدولي"
+    },
+    "ETEL.CA": {
+      "ticker": "ETEL.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "المصرية للاتصالات"
+    },
+    "EFIH.CA": {
+      "ticker": "EFIH.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "إي فاينانس"
+    },
+    "TMGH.CA": {
+      "ticker": "TMGH.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "طلعت مصطفى"
+    },
+    "ORAS.CA": {
+      "ticker": "ORAS.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "أوراسكوم للإنشاءات"
+    },
+    "ORWE.CA": {
+      "ticker": "ORWE.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "النساجون الشرقيون"
+    },
+    "AMOC.CA": {
+      "ticker": "AMOC.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "أموك"
+    },
+    "EAST.CA": {
+      "ticker": "EAST.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "الشرقية للدخان"
+    },
+    "ABUK.CA": {
+      "ticker": "ABUK.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "أبو قير للأسمدة"
+    },
+    "MFPC.CA": {
+      "ticker": "MFPC.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "مصر لإنتاج الأسمدة"
+    },
+    "EKHO.CA": {
+      "ticker": "EKHO.CA",
+      "status": "missing",
+      "rows": 0,
+      "error": "no rows in batch download",
+      "name_ar": "المصرية الكويتية القابضة"
+    },
+    "SWDY.CA": {
+      "ticker": "SWDY.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "السويدي إليكتريك"
+    },
+    "CIEB.CA": {
+      "ticker": "CIEB.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "كريدي أجريكول مصر"
+    },
+    "HRHO.CA": {
+      "ticker": "HRHO.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "إي إف جي القابضة"
+    },
+    "JUFO.CA": {
+      "ticker": "JUFO.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "جهينة"
+    },
+    "DOMT.CA": {
+      "ticker": "DOMT.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "دومتي"
+    },
+    "FWRY.CA": {
+      "ticker": "FWRY.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "فوري"
+    },
+    "BTFH.CA": {
+      "ticker": "BTFH.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "بلتون القابضة"
+    },
+    "GBCO.CA": {
+      "ticker": "GBCO.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "جي بي كورب"
+    },
+    "HELI.CA": {
+      "ticker": "HELI.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "مصر الجديدة للإسكان"
+    },
+    "MNHD.CA": {
+      "ticker": "MNHD.CA",
+      "status": "missing",
+      "rows": 0,
+      "error": "no rows in batch download",
+      "name_ar": "مدينة مصر"
+    },
+    "EMFD.CA": {
+      "ticker": "EMFD.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "إعمار مصر"
+    },
+    "PHDC.CA": {
+      "ticker": "PHDC.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "بالم هيلز"
+    },
+    "ORHD.CA": {
+      "ticker": "ORHD.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "أوراسكوم للتنمية"
+    },
+    "OCDI.CA": {
+      "ticker": "OCDI.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "سوديك"
+    },
+    "CCAP.CA": {
+      "ticker": "CCAP.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "القلعة القابضة"
+    },
+    "ESRS.CA": {
+      "ticker": "ESRS.CA",
+      "status": "missing",
+      "rows": 0,
+      "error": "no rows in batch download",
+      "name_ar": "حديد عز"
+    },
+    "EGAL.CA": {
+      "ticker": "EGAL.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "مصر للألومنيوم"
+    },
+    "MCQE.CA": {
+      "ticker": "MCQE.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "مصر للأسمنت قنا"
+    },
+    "SUCE.CA": {
+      "ticker": "SUCE.CA",
+      "status": "missing",
+      "rows": 0,
+      "error": "no rows in batch download",
+      "name_ar": "أسمنت السويس"
+    },
+    "ISPH.CA": {
+      "ticker": "ISPH.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "ابن سينا فارما"
+    },
+    "RMDA.CA": {
+      "ticker": "RMDA.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "راميدا"
+    },
+    "ADIB.CA": {
+      "ticker": "ADIB.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "مصرف أبو ظبي الإسلامي"
+    },
+    "FAIT.CA": {
+      "ticker": "FAIT.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "بنك فيصل الإسلامي"
+    },
+    "QNBA.CA": {
+      "ticker": "QNBA.CA",
+      "status": "missing",
+      "rows": 0,
+      "error": "no rows in batch download",
+      "name_ar": "قطر الوطني الأهلي"
+    },
+    "SAUD.CA": {
+      "ticker": "SAUD.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "بنك قناة السويس"
+    },
+    "EXPA.CA": {
+      "ticker": "EXPA.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "بنك تنمية الصادرات"
+    },
+    "HDBK.CA": {
+      "ticker": "HDBK.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "بنك التعمير والإسكان"
+    },
+    "BINV.CA": {
+      "ticker": "BINV.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "بي إنفستمنتس"
+    },
+    "CLHO.CA": {
+      "ticker": "CLHO.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "مستشفى كليوباترا"
+    },
+    "MCRO.CA": {
+      "ticker": "MCRO.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "ماكرو جروب"
+    },
+    "CICH.CA": {
+      "ticker": "CICH.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "سي آي كابيتال"
+    },
+    "OIH.CA": {
+      "ticker": "OIH.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "أوراسكوم للاستثمار"
+    },
+    "AMER.CA": {
+      "ticker": "AMER.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "عامر جروب"
+    },
+    "LCSW.CA": {
+      "ticker": "LCSW.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "ليسيكو مصر"
+    },
+    "OLFI.CA": {
+      "ticker": "OLFI.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "عبور لاند"
+    },
+    "EFID.CA": {
+      "ticker": "EFID.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "إيديتا"
+    },
+    "AJWA.CA": {
+      "ticker": "AJWA.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "أجوا للصناعات الغذائية"
+    },
+    "ELSH.CA": {
+      "ticker": "ELSH.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "الشمس للإسكان"
+    },
+    "ELKA.CA": {
+      "ticker": "ELKA.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "القاهرة للإسكان"
+    },
+    "ACGC.CA": {
+      "ticker": "ACGC.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "العربية لحليج الأقطان"
+    },
+    "PRCL.CA": {
+      "ticker": "PRCL.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "برايم القابضة"
+    },
+    "EHDR.CA": {
+      "ticker": "EHDR.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "المهندس للتأمين"
+    },
+    "EGTS.CA": {
+      "ticker": "EGTS.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "المصرية للمنتجعات السياحية"
+    },
+    "RAYA.CA": {
+      "ticker": "RAYA.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "راية القابضة"
+    },
+    "SKPC.CA": {
+      "ticker": "SKPC.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "سيدي كرير للبتروكيماويات"
+    },
+    "EGCH.CA": {
+      "ticker": "EGCH.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "كيما"
+    },
+    "ASCM.CA": {
+      "ticker": "ASCM.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "أسيك للتعدين"
+    },
+    "DSCW.CA": {
+      "ticker": "DSCW.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "الدلتا للسكر"
+    },
+    "UEFM.CA": {
+      "ticker": "UEFM.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "المتحدة للإسكان"
+    },
+    "PIOH.CA": {
+      "ticker": "PIOH.CA",
+      "status": "missing",
+      "rows": 0,
+      "error": "no rows in batch download",
+      "name_ar": "بايونيرز القابضة"
+    },
+    "ELEC.CA": {
+      "ticker": "ELEC.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "المصرية للصناعات الكهربائية"
+    },
+    "CERA.CA": {
+      "ticker": "CERA.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "سيراميكا ريماس"
+    },
+    "MENA.CA": {
+      "ticker": "MENA.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "مينا للاستثمار السياحي"
+    },
+    "GTHE.CA": {
+      "ticker": "GTHE.CA",
+      "status": "missing",
+      "rows": 0,
+      "error": "no rows in batch download",
+      "name_ar": "جلوبال تليكوم"
+    },
+    "OTMT.CA": {
+      "ticker": "OTMT.CA",
+      "status": "missing",
+      "rows": 0,
+      "error": "no rows in batch download",
+      "name_ar": "أوراسكوم للاتصالات والإعلام"
+    },
+    "EFIC.CA": {
+      "ticker": "EFIC.CA",
+      "status": "ok",
+      "rows": 482,
+      "last_date": "2026-11-26",
+      "age_days": 3,
+      "name_ar": "المالية والصناعية المصرية"
+    },
+    "^CASE30": {
+      "ticker": "^CASE30",
+      "status": "ok",
+      "rows": 1,
+      "last_date": "2026-11-29",
+      "age_days": 0,
+      "name_ar": "مؤشر إيجي إكس 30"
+    }
+  }
+}

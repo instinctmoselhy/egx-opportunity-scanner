@@ -1,0 +1,114 @@
+[
+  {
+    "ticker": "DOMT.CA",
+    "kind": "anomaly",
+    "message_ar": "حركة غير معتادة في DOMT.CA: price z=-3.56",
+    "date": "2026-11-22",
+    "triggered": 1,
+    "detail": {
+      "date": "2026-11-22",
+      "type": "price",
+      "z": -3.56,
+      "value": -0.1035,
+      "direction": "down"
+    }
+  },
+  {
+    "ticker": "DOMT.CA",
+    "kind": "anomaly",
+    "message_ar": "حركة غير معتادة في DOMT.CA: price z=2.53",
+    "date": "2026-11-23",
+    "triggered": 1,
+    "detail": {
+      "date": "2026-11-23",
+      "type": "price",
+      "z": 2.53,
+      "value": 0.0727,
+      "direction": "up"
+    }
+  },
+  {
+    "ticker": "EFIH.CA",
+    "kind": "anomaly",
+    "message_ar": "حركة غير معتادة في EFIH.CA: volume z=3.52",
+    "date": "2026-11-22",
+    "triggered": 1,
+    "detail": {
+      "date": "2026-11-22",
+      "type": "volume",
+      "z": 3.52,
+      "value": 7532081.0,
+      "direction": "up"
+    }
+  },
+  {
+    "ticker": "HRHO.CA",
+    "kind": "anomaly",
+    "message_ar": "حركة غير معتادة في HRHO.CA: volume z=4.08",
+    "date": "2026-11-26",
+    "triggered": 1,
+    "detail": {
+      "date": "2026-11-26",
+      "type": "volume",
+      "z": 4.08,
+      "value": 23309349.0,
+      "direction": "up"
+    }
+  },
+  {
+    "ticker": "JUFO.CA",
+    "kind": "anomaly",
+    "message_ar": "حركة غير معتادة في JUFO.CA: volume z=2.55",
+    "date": "2026-11-25",
+    "triggered": 1,
+    "detail": {
+      "date": "2026-11-25",
+      "type": "volume",
+      "z": 2.55,
+      "value": 2436241.0,
+      "direction": "up"
+    }
+  },
+  {
+    "ticker": "MENA.CA",
+    "kind": "anomaly",
+    "message_ar": "حركة غير معتادة في MENA.CA: price z=-2.93",
+    "date": "2026-11-22",
+    "triggered": 1,
+    "detail": {
+      "date": "2026-11-22",
+      "type": "price",
+      "z": -2.93,
+      "value": -0.1006,
+      "direction": "down"
+    }
+  },
+  {
+    "ticker": "OCDI.CA",
+    "kind": "anomaly",
+    "message_ar": "حركة غير معتادة في OCDI.CA: price z=-2.66",
+    "date": "2026-11-22",
+    "triggered": 1,
+    "detail": {
+      "date": "2026-11-22",
+      "type": "price",
+      "z": -2.66,
+      "value": -0.0983,
+      "direction": "down"
+    }
+  },
+  {
+    "ticker": "OIH.CA",
+    "kind": "anomaly",
+    "message_ar": "حركة غير معتادة في OIH.CA: price z=3.08",
+    "date": "2026-11-23",
+    "triggered": 1,
+    "detail": {
+      "date": "2026-11-23",
+      "type": "price",
+      "z": 3.08,
+      "value": 0.1081,
+      "direction": "up"
+    }
+  }
+]

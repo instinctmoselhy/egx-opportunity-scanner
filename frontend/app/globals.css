@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body { background: #0b1220; font-family: system-ui, 'Segoe UI', Tahoma, Arial, sans-serif; }
+* { scrollbar-width: thin; scrollbar-color: #1e2d4a transparent; }
+::-webkit-scrollbar { height: 8px; width: 8px; }
+::-webkit-scrollbar-thumb { background: #1e2d4a; border-radius: 4px; }
+input, select, button { outline: none; }
+input:focus, button:focus-visible { outline: 2px solid #f59e0b; outline-offset: 1px; }

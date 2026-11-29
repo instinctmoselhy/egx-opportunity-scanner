@@ -1,0 +1,313 @@
+{
+  "generated_at": "2026-11-29T09:55:36.176938+00:00",
+  "index": {
+    "ticker": "^CASE30",
+    "name_ar": "مؤشر إيجي إكس 30",
+    "last": 173.48090892587663,
+    "change_pct": -0.01,
+    "date": "2026-11-26",
+    "is_proxy": true,
+    "note": "Yahoo returns only today's bar for ^CASE30, so the index history/chart uses an equal-weighted proxy built from the real downloaded stock closes (base 100)."
+  },
+  "breadth": {
+    "advancers": 24,
+    "decliners": 29,
+    "unchanged": 6,
+    "total": 59,
+    "advance_decline_ratio": 0.83,
+    "pct_above_sma50": 20.3
+  },
+  "sector_heatmap": [
+    {
+      "sector_ar": "مواد بناء",
+      "count": 3,
+      "avg_change_pct": 1.75
+    },
+    {
+      "sector_ar": "قابضة",
+      "count": 4,
+      "avg_change_pct": 1.66
+    },
+    {
+      "sector_ar": "كيماويات",
+      "count": 3,
+      "avg_change_pct": 1.04
+    },
+    {
+      "sector_ar": "نفط وغاز",
+      "count": 1,
+      "avg_change_pct": 0.84
+    },
+    {
+      "sector_ar": "رعاية صحية",
+      "count": 4,
+      "avg_change_pct": 0.5
+    },
+    {
+      "sector_ar": "أغذية",
+      "count": 6,
+      "avg_change_pct": 0.34
+    },
+    {
+      "sector_ar": "منسوجات",
+      "count": 2,
+      "avg_change_pct": 0.32
+    },
+    {
+      "sector_ar": "صناعات",
+      "count": 2,
+      "avg_change_pct": 0.29
+    },
+    {
+      "sector_ar": "سياحة",
+      "count": 2,
+      "avg_change_pct": 0.19
+    },
+    {
+      "sector_ar": "خدمات مالية",
+      "count": 5,
+      "avg_change_pct": 0.14
+    },
+    {
+      "sector_ar": "إنشاءات",
+      "count": 1,
+      "avg_change_pct": 0.0
+    },
+    {
+      "sector_ar": "تبغ",
+      "count": 1,
+      "avg_change_pct": 0.0
+    },
+    {
+      "sector_ar": "عقارات",
+      "count": 10,
+      "avg_change_pct": -0.21
+    },
+    {
+      "sector_ar": "مدفوعات",
+      "count": 1,
+      "avg_change_pct": -0.29
+    },
+    {
+      "sector_ar": "مواد أساسية",
+      "count": 1,
+      "avg_change_pct": -0.29
+    },
+    {
+      "sector_ar": "كيماويات وأسمدة",
+      "count": 2,
+      "avg_change_pct": -0.34
+    },
+    {
+      "sector_ar": "بنوك",
+      "count": 7,
+      "avg_change_pct": -0.45
+    },
+    {
+      "sector_ar": "تأمين",
+      "count": 1,
+      "avg_change_pct": -0.5
+    },
+    {
+      "sector_ar": "تعدين",
+      "count": 1,
+      "avg_change_pct": -1.06
+    },
+    {
+      "sector_ar": "سيارات",
+      "count": 1,
+      "avg_change_pct": -1.51
+    },
+    {
+      "sector_ar": "اتصالات",
+      "count": 1,
+      "avg_change_pct": -2.37
+    }
+  ],
+  "top_gainers": [
+    {
+      "ticker": "RAYA.CA",
+      "name_ar": "راية القابضة",
+      "sector": "Holding",
+      "sector_ar": "قابضة",
+      "change_pct": 5.21,
+      "close": 6.06,
+      "volume": 7344924.0
+    },
+    {
+      "ticker": "LCSW.CA",
+      "name_ar": "ليسيكو مصر",
+      "sector": "Building Materials",
+      "sector_ar": "مواد بناء",
+      "change_pct": 4.71,
+      "close": 43.34,
+      "volume": 1408884.0
+    },
+    {
+      "ticker": "EGCH.CA",
+      "name_ar": "كيما",
+      "sector": "Chemicals",
+      "sector_ar": "كيماويات",
+      "change_pct": 4.33,
+      "close": 10.11,
+      "volume": 3722262.0
+    },
+    {
+      "ticker": "EFID.CA",
+      "name_ar": "إيديتا",
+      "sector": "Food",
+      "sector_ar": "أغذية",
+      "change_pct": 2.9,
+      "close": 21.3,
+      "volume": 2286155.0
+    },
+    {
+      "ticker": "FAIT.CA",
+      "name_ar": "بنك فيصل الإسلامي",
+      "sector": "Banks",
+      "sector_ar": "بنوك",
+      "change_pct": 2.88,
+      "close": 47.48,
+      "volume": 140243.0
+    },
+    {
+      "ticker": "OIH.CA",
+      "name_ar": "أوراسكوم للاستثمار",
+      "sector": "Holding",
+      "sector_ar": "قابضة",
+      "change_pct": 2.56,
+      "close": 1.6,
+      "volume": 9814114.0
+    },
+    {
+      "ticker": "HRHO.CA",
+      "name_ar": "إي إف جي القابضة",
+      "sector": "Financial Services",
+      "sector_ar": "خدمات مالية",
+      "change_pct": 2.47,
+      "close": 26.98,
+      "volume": 23309349.0
+    },
+    {
+      "ticker": "EMFD.CA",
+      "name_ar": "إعمار مصر",
+      "sector": "Real Estate",
+      "sector_ar": "عقارات",
+      "change_pct": 1.83,
+      "close": 12.25,
+      "volume": 1800779.0
+    },
+    {
+      "ticker": "CLHO.CA",
+      "name_ar": "مستشفى كليوباترا",
+      "sector": "Healthcare",
+      "sector_ar": "رعاية صحية",
+      "change_pct": 1.41,
+      "close": 14.4,
+      "volume": 1983414.0
+    },
+    {
+      "ticker": "ISPH.CA",
+      "name_ar": "ابن سينا فارما",
+      "sector": "Healthcare",
+      "sector_ar": "رعاية صحية",
+      "change_pct": 1.4,
+      "close": 10.17,
+      "volume": 4778860.0
+    }
+  ],
+  "top_losers": [
+    {
+      "ticker": "UEFM.CA",
+      "name_ar": "المتحدة للإسكان",
+      "sector": "Real Estate",
+      "sector_ar": "عقارات",
+      "change_pct": -4.07,
+      "close": 476.07,
+      "volume": 1085.0
+    },
+    {
+      "ticker": "HDBK.CA",
+      "name_ar": "بنك التعمير والإسكان",
+      "sector": "Banks",
+      "sector_ar": "بنوك",
+      "change_pct": -2.37,
+      "close": 100.27,
+      "volume": 228107.0
+    },
+    {
+      "ticker": "ETEL.CA",
+      "name_ar": "المصرية للاتصالات",
+      "sector": "Telecom",
+      "sector_ar": "اتصالات",
+      "change_pct": -2.37,
+      "close": 135.9,
+      "volume": 1751623.0
+    },
+    {
+      "ticker": "AMER.CA",
+      "name_ar": "عامر جروب",
+      "sector": "Real Estate",
+      "sector_ar": "عقارات",
+      "change_pct": -1.99,
+      "close": 3.45,
+      "volume": 19892465.0
+    },
+    {
+      "ticker": "CCAP.CA",
+      "name_ar": "القلعة القابضة",
+      "sector": "Holding",
+      "sector_ar": "قابضة",
+      "change_pct": -1.78,
+      "close": 5.52,
+      "volume": 44629053.0
+    },
+    {
+      "ticker": "EFIH.CA",
+      "name_ar": "إي فاينانس",
+      "sector": "Financial Services",
+      "sector_ar": "خدمات مالية",
+      "change_pct": -1.56,
+      "close": 24.61,
+      "volume": 1465117.0
+    },
+    {
+      "ticker": "GBCO.CA",
+      "name_ar": "جي بي كورب",
+      "sector": "Automotive",
+      "sector_ar": "سيارات",
+      "change_pct": -1.51,
+      "close": 21.47,
+      "volume": 2474567.0
+    },
+    {
+      "ticker": "COMI.CA",
+      "name_ar": "البنك التجاري الدولي",
+      "sector": "Banks",
+      "sector_ar": "بنوك",
+      "change_pct": -1.39,
+      "close": 124.25,
+      "volume": 1632246.0
+    },
+    {
+      "ticker": "EXPA.CA",
+      "name_ar": "بنك تنمية الصادرات",
+      "sector": "Banks",
+      "sector_ar": "بنوك",
+      "change_pct": -1.32,
+      "close": 14.23,
+      "volume": 191511.0
+    },
+    {
+      "ticker": "ASCM.CA",
+      "name_ar": "أسيك للتعدين",
+      "sector": "Basic Materials",
+      "sector_ar": "تعدين",
+      "change_pct": -1.06,
+      "close": 44.0,
+      "volume": 60008.0
+    }
+  ],
+  "turnover_egp": 2860840875.2,
+  "tickers_covered": 59
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "ticker": "COMI",
+    "nameAr": "البنك التجاري الدولي",
+    "status": "ok",
+    "lastUpdate": "2026-11-29",
+    "days": 0,
+    "noteAr": "بيانات كاملة",
+    "noteEn": "Complete data"
+  },
+  {
+    "ticker": "TMGH",
+    "nameAr": "طلعت مصطفى القابضة",
+    "status": "ok",
+    "lastUpdate": "2026-11-29",
+    "days": 0,
+    "noteAr": "بيانات كاملة",
+    "noteEn": "Complete data"
+  },
+  {
+    "ticker": "ABUK",
+    "nameAr": "أبو قير للأسمدة",
+    "status": "stale",
+    "lastUpdate": "2026-11-25",
+    "days": 4,
+    "noteAr": "آخر تحديث منذ 4 أيام",
+    "noteEn": "Last update 4 days ago"
+  },
+  {
+    "ticker": "ORAS",
+    "nameAr": "أوراسكوم للإنشاءات",
+    "status": "missing",
+    "lastUpdate": "—",
+    "days": 0,
+    "noteAr": "لا توجد بيانات يومية",
+    "noteEn": "No daily data"
+  },
+  {
+    "ticker": "EKHO",
+    "nameAr": "القابضة المصرية الكويتية",
+    "status": "suspended",
+    "lastUpdate": "2026-11-20",
+    "days": 9,
+    "noteAr": "السهم موقوف عن التداول",
+    "noteEn": "Trading suspended"
+  }
+]

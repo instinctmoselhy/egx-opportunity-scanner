@@ -1,0 +1,15 @@
+fastapi==0.165.0
+uvicorn==0.55.0
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.3
+yfinance==1.8.0
+SQLAlchemy>=2.0
+APScheduler>=3.10
+xgboost>=2.0
+lightgbm>=4.0
+pyarrow>=14.0
+python-multipart>=0.0.6
+# Optional: torch (CPU) enables a real LSTM; without it the LSTM model
+# uses a documented sklearn-MLP fallback. Do not install on small VMs
+# unless you need the true LSTM: pip install torch --index-url https://download.pytorch.org/whl/cpu

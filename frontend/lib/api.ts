@@ -62,10 +62,15 @@ export async function loadStock(ticker: string): Promise<StockData | null> {
   return data;
 }
 
+// Numbers are rendered inside RTL Arabic text, where a trailing "-" or "+"
+// jumps to the wrong side of the value. A leading LTR mark keeps the sign in
+// front of the number so -1.39% never reads as 1.39%.
+const LTR = '\u200E';
+
 export function fmt(n: number, digits = 2): string {
-  return n.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  return LTR + n.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
 
 export function fmtPct(n: number): string {
-  return `${n > 0 ? '+' : ''}${n.toFixed(2)}%`;
+  return `${LTR}${n > 0 ? '+' : ''}${n.toFixed(2)}%`;
 }

@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useLang } from '@/components/LanguageProvider';
-import { OPPORTUNITIES, TICKERS } from '@/lib/sample-data';
+import { loadTickers } from '@/lib/api';
+import type { TickerInfo } from '@/lib/types';
 import { fmt } from '@/lib/api';
 
 export interface Alert { id: string; ticker: string; level: number; kind: 'entry' | 'target' | 'stop'; armed: boolean }
@@ -13,16 +14,13 @@ export default function AlertsPage() {
   const [ticker, setTicker] = useState('TMGH');
   const [level, setLevel] = useState('60.5');
   const [kind, setKind] = useState<'entry' | 'target' | 'stop'>('entry');
+  const [tickers, setTickers] = useState<TickerInfo[]>([]);
   useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(KEY) || '[]') as Alert[];
-      if (saved.length) { setAlerts(saved); return; }
-    } catch {}
-    // Seed from top opportunities so the page is useful on first visit
-    setAlerts(OPPORTUNITIES.slice(0, 3).map((o, i) => ({ id: `seed-${i}`, ticker: o.ticker, level: o.entry, kind: 'entry' as const, armed: true })));
+    try { setAlerts(JSON.parse(localStorage.getItem(KEY) || '[]') as Alert[]); } catch {}
+    loadTickers().then(setTickers);
   }, []);
   useEffect(() => { if (alerts.length) { try { localStorage.setItem(KEY, JSON.stringify(alerts)); } catch {} } }, [alerts]);
-  const priceOf = (tk: string) => TICKERS.find((x) => x.ticker === tk)?.price;
+  const priceOf = (tk: string) => tickers.find((x) => x.ticker === tk)?.price;
   const triggered = (a: Alert) => {
     const p = priceOf(a.ticker);
     if (p === undefined) return false;

@@ -77,6 +77,36 @@ charts-only — its data feed was added and removed again the same day
 `^CASE30` history on Yahoo is a single bar, so the index chart / relative
 strength use a labelled equal-weighted proxy built from real closes.
 
+## Static web app (no server, no database)
+
+The frontend is a fully static Next.js export: it needs no backend, no
+database and no card-bearing host. Every page reads plain JSON from
+`frontend/public/data/`, generated from the committed data in `backend/data/`.
+
+```bash
+python3 scripts/build_static_data.py      # backend/data -> frontend/public/data
+cd frontend && npm ci && npm run build    # writes frontend/out/
+```
+
+`scripts/build_static_data.py` writes `overview.json`, `tickers.json`,
+`models.json`, `coverage.json`, `opportunities.json`, `suppressed.json`, one
+`stock-<TICKER>.json` per covered ticker (real daily candles) and
+`lib/tickers.generated.ts` (the ticker list used to prerender the stock pages).
+Re-run it after every pipeline run, otherwise the app keeps showing the date of
+the last run (it prints that date on the home page).
+
+Deploying `frontend/out/` as plain files works on any static host:
+
+- **Vercel / Netlify / Cloudflare Pages:** build command `npm run build`,
+  output directory `frontend/out`, no environment variables.
+- **GitHub Pages:** set `NEXT_PUBLIC_BASE_PATH=/<repo-name>` at build time, then
+  publish the contents of `frontend/out` (Pages -> Source: GitHub Actions, or a
+  `gh-pages` branch). A workflow that does this needs a token with the
+  `workflow` scope, so it is not included here.
+
+The FastAPI backend is still there for local research and for the daily
+pipeline; the static site does not call it.
+
 ## Run it
 
 ```bash

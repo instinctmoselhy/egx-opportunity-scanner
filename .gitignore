@@ -6,3 +6,4 @@ node_modules/
 backend/data/egx.db
 backend/data/prices.parquet
 *.muse-github-snapshot-sync.json
+out/

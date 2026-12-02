@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { TICKERS, OPPORTUNITIES } from '@/lib/sample-data';
+import { loadTickers } from '@/lib/api';
+import type { TickerInfo } from '@/lib/types';
 import { useLang } from './LanguageProvider';
 import { fmt, fmtPct } from '@/lib/api';
 
@@ -17,7 +18,8 @@ export default function PortfolioTable() {
   const [ticker, setTicker] = useState('COMI');
   const [qty, setQty] = useState('100');
   const [avgCost, setAvgCost] = useState('85');
-  useEffect(() => { setHoldings(loadHoldings()); }, []);
+  const [tickers, setTickers] = useState<TickerInfo[]>([]);
+  useEffect(() => { setHoldings(loadHoldings()); loadTickers().then(setTickers); }, []);
   function save(next: Holding[]) { setHoldings(next); try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {} }
   function add() {
     const q = parseFloat(qty), c = parseFloat(avgCost);
@@ -31,8 +33,9 @@ export default function PortfolioTable() {
     if (pnlPct <= -0.08) return t('exit');
     return t('hold');
   }
+  const priceOf = (tk: string) => tickers.find((x) => x.ticker === tk)?.price;
   const totalPnl = holdings.reduce((sum, h) => {
-    const info = TICKERS.find((x) => x.ticker === h.ticker);
+    const info = tickers.find((x) => x.ticker === h.ticker);
     return sum + (info ? (info.price - h.avgCost) * h.qty : 0);
   }, 0);
   return (
@@ -57,11 +60,10 @@ export default function PortfolioTable() {
             </tr></thead>
             <tbody>
               {holdings.map((h) => {
-                const info = TICKERS.find((x) => x.ticker === h.ticker);
+                const info = tickers.find((x) => x.ticker === h.ticker);
                 const price = info?.price ?? h.avgCost;
                 const pnl = (price - h.avgCost) * h.qty;
-                const opp = OPPORTUNITIES.find((o) => o.ticker === h.ticker);
-                const stop = opp?.stop;
+                const stop = undefined;
                 const dist = stop ? ((price - stop) / price) * 100 : null;
                 const sug = suggestion(h, price, stop);
                 return (

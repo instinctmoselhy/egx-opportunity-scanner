@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import type { Opportunity } from '@/lib/sample-data';
+import type { Opportunity } from '@/lib/types';
 import { useLang } from './LanguageProvider';
 import { fmt, fmtPct } from '@/lib/api';
 

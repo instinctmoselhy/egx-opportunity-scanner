@@ -1,12 +1,16 @@
 'use client';
 import Link from 'next/link';
-import { TICKERS } from '@/lib/sample-data';
-import { fmtPct } from '@/lib/api';
+import { useEffect, useState } from 'react';
+import { loadTickers, fmtPct } from '@/lib/api';
+import type { TickerInfo } from '@/lib/types';
 import { useLang } from './LanguageProvider';
 
 export default function TickerTape() {
   const { lang } = useLang();
-  const items = [...TICKERS, ...TICKERS];
+  const [tickers, setTickers] = useState<TickerInfo[]>([]);
+  useEffect(() => { loadTickers().then(setTickers); }, []);
+  if (!tickers.length) return null;
+  const items = [...tickers, ...tickers];
   return (
     <div className="overflow-hidden border-b border-border bg-panel whitespace-nowrap" dir="ltr">
       <div className="inline-flex animate-[tape_40s_linear_infinite] py-1.5">
